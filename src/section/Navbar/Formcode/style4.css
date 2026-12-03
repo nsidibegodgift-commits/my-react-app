@@ -1,0 +1,117 @@
+.nb{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    margin-bottom: 40px;
+}
+.nb p{
+    color: var(--secondary);
+    font-weight: bold;
+}
+.nb small{
+    font-size: 10px;
+    color: var(--sub);
+}
+.nb small a{
+    color: var(--primary);
+}
+
+.head{
+    margin-bottom: 25px;
+}
+.head h3{
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+.head p{
+    font-size: 15px;
+    color: var(--secondary);
+}
+
+
+.input{
+    display: grid;
+    grid-template-columns: 1fr 1fr;        
+
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* .input .lable{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+} */
+
+.lable label{
+   font-size: 13px;
+   color: var(--text);
+   margin-right: 50px;
+}
+.lable label:hover{
+   color: var(--primary);
+}
+.input .lable input{
+    border: 1px solid var(--text);
+    border-radius: 5px;
+    padding: 5px 10px;
+}
+.input .lable input:hover{
+    border: 1px solid var(--primary);
+}
+
+.input .lable input::placeholder{
+    font-size: 11px;
+    color: var(--text);
+}
+.input .lable input::placeholder:hover{
+    color: var(--primary);
+}
+
+.remember{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 10px;
+}
+
+.remember .check{
+    font-size: 10px;
+    color: var(--sub);
+    
+}
+
+.remember .check a{
+    color: var(--text);
+}
+
+.button{
+    border: none;
+    border-radius: 30px;
+    background-color: var(--primary);
+    padding: 10px 40px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.font-icon{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 10px;
+}
+.font-icon p{
+    font-size: 10px;
+    color: var(--sub);
+}
+
+.font-icon .icon{
+    color: var(--sub);
+}
+.remember .box{
+    accent-color: var(--primary);  
+}

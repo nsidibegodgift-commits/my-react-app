@@ -1,0 +1,113 @@
+
+/* =================================
+   POSTS FEED CONTAINER
+================================= */
+
+.posts-feed {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+/* =================================
+   EMPTY STATE
+================================= */
+
+.posts-empty-state {
+  width: 100%;
+  min-height: 190px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  border: 1px solid;
+  border-radius: 22px;
+  box-sizing: border-box;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.posts-empty-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.posts-empty-description {
+  width: 100%;
+  max-width: 380px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =================================
+   DARK MODE
+================================= */
+
+.posts-feed.dark-mode .posts-empty-state {
+  background: #1e1e2b;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #f3f4f6;
+}
+
+.posts-feed.dark-mode .posts-empty-description {
+  color: #a1a1aa;
+}
+
+/* =================================
+   LIGHT MODE
+================================= */
+
+.posts-feed.light-mode .posts-empty-state {
+  background: #ffffff;
+  border-color: #e5e7eb;
+  color: #1f2937;
+}
+
+.posts-feed.light-mode .posts-empty-description {
+  color: #6b7280;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .posts-feed {
+    gap: 14px;
+  }
+
+  .posts-empty-state {
+    min-height: 170px;
+    padding: 32px 20px;
+    border-radius: 18px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .posts-feed {
+    gap: 12px;
+  }
+
+  .posts-empty-state {
+    min-height: 155px;
+    padding: 28px 16px;
+    border-radius: 16px;
+  }
+
+  .posts-empty-title {
+    font-size: 16px;
+  }
+
+  .posts-empty-description {
+    font-size: 12px;
+  }
+}

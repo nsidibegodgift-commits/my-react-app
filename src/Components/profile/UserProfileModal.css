@@ -1,0 +1,280 @@
+
+/* =================================
+   USER PROFILE MODAL
+================================= */
+
+.user-profile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+/* MAIN MODAL */
+
+.user-profile-modal {
+  width: 100%;
+  max-width: 430px;
+
+  padding: 26px;
+
+  border: 1px solid;
+  border-radius: 22px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+  animation: userProfileAppear 0.25s ease;
+}
+
+.user-profile-modal.dark-mode {
+  background: #191624;
+  border-color: #343044;
+  color: #ffffff;
+}
+
+.user-profile-modal.light-mode {
+  background: #ffffff;
+  border-color: #e8e5ef;
+  color: #25212e;
+}
+
+/* HEADER */
+
+.user-profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 20px;
+}
+
+.user-profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.user-profile-avatar {
+  width: 58px;
+  height: 58px;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 3px solid #7134eb;
+  background: #eee8ff;
+}
+
+.user-profile-heading-info {
+  min-width: 0;
+}
+
+.user-profile-heading-info h3 {
+  margin: 0 0 5px;
+
+  font-size: 17px;
+  font-weight: 750;
+
+  overflow-wrap: anywhere;
+}
+
+.user-profile-username {
+  margin: 0;
+  font-size: 12px;
+  color: #9992a8;
+}
+
+.user-profile-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: inherit;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.user-profile-close:hover {
+  background: rgba(128, 128, 128, 0.15);
+  transform: rotate(90deg);
+}
+
+/* LOCATION */
+
+.user-profile-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 14px;
+
+  font-size: 12px;
+  color: #9992a8;
+}
+
+/* LANGUAGE */
+
+.user-profile-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 13px;
+
+  border-radius: 10px;
+
+  background: rgba(113, 52, 235, 0.1);
+  color: #9569f5;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  margin-bottom: 20px;
+}
+
+/* BIO */
+
+.user-profile-bio-section {
+  margin-bottom: 24px;
+}
+
+.user-profile-bio-section h4 {
+  margin: 0 0 9px;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-profile-bio {
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+.user-profile-modal.dark-mode .user-profile-bio {
+  color: #c2bdce;
+}
+
+.user-profile-modal.light-mode .user-profile-bio {
+  color: #686273;
+}
+
+/* ACTION BUTTONS */
+
+.user-profile-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 5px;
+}
+
+.user-profile-chat-btn,
+.user-profile-add-btn,
+.user-profile-block-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 15px;
+
+  border-radius: 12px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.user-profile-chat-btn,
+.user-profile-add-btn {
+  flex: 1;
+
+  border: none;
+  background: #7134eb;
+  color: #ffffff;
+}
+
+.user-profile-chat-btn:hover,
+.user-profile-add-btn:hover {
+  background: #5d25d1;
+  transform: translateY(-2px);
+}
+
+.user-profile-block-btn {
+  border: 1px solid rgba(239, 68, 68, 0.4);
+
+  background: rgba(239, 68, 68, 0.07);
+  color: #ef5555;
+}
+
+.user-profile-block-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* ANIMATION */
+
+@keyframes userProfileAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+  .user-profile-overlay {
+    padding: 14px;
+  }
+
+  .user-profile-modal {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .user-profile-avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .user-profile-heading-info h3 {
+    font-size: 15px;
+  }
+
+  .user-profile-actions {
+    flex-direction: column;
+  }
+
+  .user-profile-chat-btn,
+  .user-profile-add-btn,
+  .user-profile-block-btn {
+    width: 100%;
+  }
+}

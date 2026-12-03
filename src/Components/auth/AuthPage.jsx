@@ -1,0 +1,214 @@
+
+import { Sun, Moon, Database } from 'lucide-react';
+
+import './AuthPage.css';
+
+import LidaLogoIcon from '../common/LidaLogoIcon.jsx';
+import LoginForm from './LoginForm.jsx';
+import SignupForm from './SignupForm.jsx';
+
+import {
+  ForgotPasswordForm,
+  VerifyCodeForm,
+  NewPasswordForm
+} from './RecoveryForm.jsx';
+
+const TITLES = {
+  login: 'Log in to LIDA',
+  signup: 'Create a new LIDA account',
+  forgot: 'Find Your Account',
+  verify_code: 'Enter Security Code',
+  new_password: 'Choose a New Password'
+};
+
+const SUBTITLES = {
+  login: 'Enter your email/phone and password to continue.',
+  signup: 'Join LIDA and connect across languages and communities.',
+  forgot: 'Enter your email address or phone number.',
+  verify_code: 'Please check your messages/email for your verification code.',
+  new_password: 'Create a strong new password for your LIDA account.'
+};
+
+export default function AuthPage({
+  auth,
+  theme,
+  supabase,
+  onToggleTheme,
+  onOpenSupabaseModal,
+  triggerToast
+}) {
+  const { isDark, subText } = theme;
+
+  const {
+    authView,
+    authError,
+    authSuccessMsg,
+    authLoading,
+    handleResendConfirmation
+  } = auth;
+
+  const showResendConfirmation =
+    authView === 'login' &&
+    authSuccessMsg?.toLowerCase().includes('confirm your account');
+
+  const handleSocial = (provider, mode) => {
+    if (supabase) {
+      supabase.auth.signInWithOAuth({ provider });
+      return;
+    }
+
+    const label = provider === 'google' ? 'Google' : 'Apple';
+
+    triggerToast(
+      mode === 'login'
+        ? `Enter your Supabase key in DB Setup to enable ${label} OAuth.`
+        : `Connect Supabase in DB Setup to sign up with ${label}.`
+    );
+  };
+
+  return (
+    <div className={`auth-page ${isDark ? 'dark-mode' : 'light-mode'}`}>
+      <div className="auth-layout">
+
+        {/* LEFT BRANDING SIDE */}
+
+        <div className="auth-branding">
+          <div className="auth-logo">
+            <LidaLogoIcon className="auth-logo-icon" />
+
+            <span className="auth-logo-text">
+              LIDA
+            </span>
+          </div>
+
+          <h1 className="auth-branding-title">
+            Your people. Your language.
+          </h1>
+
+          <p className={`auth-branding-description ${subText}`}>
+            Connect with friends across Nigeria and Africa.
+            Chat 1-on-1, make voice and video calls, send
+            voice notes, and share photos and videos in
+            your preferred language.
+          </p>
+
+          {/* THEME AND DATABASE BUTTONS */}
+
+          <div className="auth-actions">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="auth-action-btn"
+            >
+              {isDark
+                ? <Sun className="auth-action-icon" />
+                : <Moon className="auth-action-icon" />
+              }
+
+              <span>
+                {isDark ? 'Light Mode' : 'Dark Mode'}
+              </span>
+            </button>
+
+           {/* <button
+              type="button"
+              onClick={onOpenSupabaseModal}
+              className={`auth-action-btn ${supabase ? 'connected' : ''}`}
+            >
+              <Database className="auth-action-icon" />
+
+              <span>
+                {supabase
+                  ? 'Supabase Live Connected'
+                  : 'Connect Supabase Key'
+                }
+              </span>
+            </button>*/}
+          </div>
+        </div>
+
+        {/* RIGHT AUTH CARD */}
+
+        <div className="auth-card-wrapper">
+          <div className="auth-card">
+
+            <div className="auth-card-heading">
+              <h2>
+                {TITLES[authView] || 'Welcome to LIDA'}
+              </h2>
+
+              <p>
+                {SUBTITLES[authView] || ''}
+              </p>
+            </div>
+
+            {/* ERROR MESSAGE */}
+
+            {authError && (
+              <div className="auth-error">
+                {authError}
+              </div>
+            )}
+
+            {/* SUCCESS MESSAGE */}
+
+            {authSuccessMsg && (
+              <div className="auth-success">
+                {authSuccessMsg}
+              </div>
+            )}
+
+            {/* RESEND EMAIL CONFIRMATION */}
+
+            {showResendConfirmation && (
+              <div className="resend-confirmation-wrapper">
+                <button
+                  type="button"
+                  onClick={handleResendConfirmation}
+                  disabled={authLoading}
+                  className="resend-confirmation-btn"
+                >
+                  {authLoading
+                    ? 'Sending confirmation email...'
+                    : 'Resend confirmation email'
+                  }
+                </button>
+              </div>
+            )}
+
+            {/* AUTH FORMS */}
+
+            {authView === 'login' && (
+              <LoginForm
+                auth={auth}
+                theme={theme}
+                onSocial={(p) => handleSocial(p, 'login')}
+              />
+            )}
+
+            {authView === 'signup' && (
+              <SignupForm
+                auth={auth}
+                theme={theme}
+                onSocial={(p) => handleSocial(p, 'signup')}
+              />
+            )}
+
+            {authView === 'forgot' && (
+              <ForgotPasswordForm auth={auth} theme={theme} />
+            )}
+
+            {authView === 'verify_code' && (
+              <VerifyCodeForm auth={auth} theme={theme} />
+            )}
+
+            {authView === 'new_password' && (
+              <NewPasswordForm auth={auth} theme={theme} />
+            )}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

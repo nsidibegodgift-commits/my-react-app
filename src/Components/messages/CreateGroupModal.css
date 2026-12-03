@@ -1,0 +1,531 @@
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.create-group-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(5px);
+  box-sizing: border-box;
+  animation: createGroupFadeIn 0.2s ease;
+}
+
+/* =========================================
+   MODAL CONTAINER
+========================================= */
+
+.create-group-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: min(90vh, 680px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 22px;
+  box-sizing: border-box;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+  animation: createGroupSlideIn 0.25s ease;
+}
+
+.dark-mode .create-group-modal {
+  background: #1b1b24;
+  color: #f5f5f7;
+}
+
+.light-mode .create-group-modal {
+  background: #ffffff;
+  color: #222222;
+}
+
+/* =========================================
+   MODAL HEADER
+========================================= */
+
+.create-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 21px 22px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.create-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.create-group-heading-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: rgba(113, 52, 235, 0.13);
+  color: #9467f2;
+}
+
+.create-group-heading-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.create-group-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.create-group-heading p {
+  margin: 5px 0 0;
+  color: #92929b;
+  font-size: 11px;
+}
+
+.create-group-close-btn {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #92929b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.create-group-close-btn:hover {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.create-group-close-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================================
+   MODAL BODY
+========================================= */
+
+.create-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  padding: 22px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(113, 52, 235, 0.4) transparent;
+}
+
+.create-group-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.create-group-body::-webkit-scrollbar-thumb {
+  background: rgba(113, 52, 235, 0.4);
+  border-radius: 10px;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.create-group-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.create-group-field > label,
+.create-group-friends-heading label {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.create-group-name-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 11px;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dark-mode .create-group-name-input {
+  background: #25252d;
+  color: #ffffff;
+}
+
+.light-mode .create-group-name-input {
+  background: #f8f8fa;
+  color: #222222;
+}
+
+.create-group-name-input::placeholder {
+  color: #92929b;
+}
+
+.create-group-name-input:focus {
+  border-color: #7134eb;
+  box-shadow: 0 0 0 3px rgba(113, 52, 235, 0.12);
+}
+
+.create-group-hint {
+  color: #92929b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   FRIENDS HEADING
+========================================= */
+
+.create-group-friends-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.create-group-friends-heading p {
+  margin: 5px 0 0;
+  color: #92929b;
+  font-size: 10px;
+}
+
+.create-group-selected-count {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: rgba(113, 52, 235, 0.12);
+  color: #9467f2;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* =========================================
+   FRIEND LIST
+========================================= */
+
+.create-group-friends-list {
+  max-height: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  overflow-y: auto;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: 13px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(113, 52, 235, 0.4) transparent;
+}
+
+.create-group-friends-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.create-group-friends-list::-webkit-scrollbar-thumb {
+  background: rgba(113, 52, 235, 0.4);
+  border-radius: 10px;
+}
+
+/* =========================================
+   FRIEND ITEM
+========================================= */
+
+.create-group-friend {
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dark-mode .create-group-friend:hover {
+  background: #292934;
+}
+
+.light-mode .create-group-friend:hover {
+  background: #f5f3fa;
+}
+
+.create-group-friend.selected {
+  border-color: rgba(113, 52, 235, 0.3);
+  background: rgba(113, 52, 235, 0.09);
+}
+
+/* Hide native checkbox visually but keep it accessible */
+
+.create-group-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.create-group-checkbox:focus-visible + .create-group-friend-avatar {
+  outline: 2px solid #9467f2;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   FRIEND AVATAR
+========================================= */
+
+.create-group-friend-avatar {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(113, 52, 235, 0.15);
+  color: #9467f2;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.create-group-friend-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================
+   FRIEND NAME
+========================================= */
+
+.create-group-friend-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* =========================================
+   CUSTOM CHECK INDICATOR
+========================================= */
+
+.create-group-check-icon {
+  width: 21px;
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 6px;
+  color: transparent;
+  transition: all 0.2s ease;
+}
+
+.create-group-check-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.create-group-friend.selected .create-group-check-icon {
+  border-color: #7134eb;
+  background: #7134eb;
+  color: #ffffff;
+}
+
+/* =========================================
+   EMPTY FRIEND STATE
+========================================= */
+
+.create-group-empty {
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px;
+  border: 1px dashed rgba(128, 128, 128, 0.3);
+  border-radius: 13px;
+  text-align: center;
+}
+
+.create-group-empty svg {
+  width: 25px;
+  height: 25px;
+  color: #9467f2;
+}
+
+.create-group-empty p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.create-group-empty span {
+  max-width: 230px;
+  color: #92929b;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   MODAL FOOTER
+========================================= */
+
+.create-group-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 22px;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.create-group-cancel-btn,
+.create-group-submit-btn {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 15px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.create-group-cancel-btn {
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  background: transparent;
+  color: inherit;
+}
+
+.create-group-cancel-btn:hover {
+  background: rgba(128, 128, 128, 0.1);
+}
+
+.create-group-submit-btn {
+  border: none;
+  background: #7134eb;
+  color: #ffffff;
+}
+
+.create-group-submit-btn:hover {
+  background: #5f28ca;
+  transform: translateY(-1px);
+}
+
+.create-group-submit-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.create-group-modal button:focus-visible,
+.create-group-modal input:focus-visible {
+  outline: 2px solid #9467f2;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes createGroupFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes createGroupSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 480px) {
+  .create-group-overlay {
+    padding: 12px;
+  }
+
+  .create-group-modal {
+    max-height: 92vh;
+    border-radius: 18px;
+  }
+
+  .create-group-header {
+    padding: 17px;
+  }
+
+  .create-group-body {
+    gap: 19px;
+    padding: 17px;
+  }
+
+  .create-group-footer {
+    padding: 13px 17px;
+  }
+
+  .create-group-heading h2 {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 350px) {
+  .create-group-footer {
+    gap: 7px;
+  }
+
+  .create-group-cancel-btn,
+  .create-group-submit-btn {
+    padding: 0 10px;
+    font-size: 10px;
+  }
+}

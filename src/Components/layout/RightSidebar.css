@@ -1,0 +1,1701 @@
+
+/* =========================================
+   LIDA RIGHT SIDEBAR - RESPONSIVE LAYOUT
+========================================= */
+
+.right-sidebar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 16px;
+
+  position: sticky;
+  top: 88px;
+
+  box-sizing: border-box;
+}
+
+/* Prevent children from forcing sidebar wider */
+.right-sidebar *,
+.right-sidebar *::before,
+.right-sidebar *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SIDEBAR CARDS
+========================================= */
+
+.sidebar-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  padding: clamp(12px, 1.3vw, 20px);
+
+  border: 1px solid;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.right-sidebar.dark-mode .sidebar-card {
+  background: #262627;
+  border-color: #3b3945;
+  color: #ffffff;
+}
+
+.right-sidebar.light-mode .sidebar-card {
+  background: #ffffff;
+  border-color: #e9e5f0;
+  color: #292433;
+}
+
+/* =========================================
+   SECTION TITLES
+========================================= */
+
+.sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: #7134eb;
+}
+
+.sidebar-title h3 {
+  margin: 0;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   LANGUAGE SELECT
+========================================= */
+
+.language-select-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-top: 15px;
+  padding: 11px;
+
+  border: 1px solid;
+  border-radius: 12px;
+}
+
+.dark-mode .language-select-wrapper {
+  background: #1e1e20;
+  border-color: #41404b;
+}
+
+.light-mode .language-select-wrapper {
+  background: #f8f6fc;
+  border-color: #e8e3f0;
+}
+
+.language-select-label {
+  min-width: 0;
+  font-size: 11px;
+  color: #9992a8;
+}
+
+.language-select {
+  width: auto;
+  max-width: 60%;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: #7134eb;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   AUTO TRANSLATE
+========================================= */
+
+.auto-translate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding-top: 16px;
+}
+
+.auto-translate-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auto-translate-info span {
+  font-size: 11px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.auto-translate-info small {
+  color: #9992a8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.translate-toggle {
+  width: 43px;
+  height: 24px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+
+  padding: 3px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: #62616b;
+
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.translate-toggle.enabled {
+  background: #7134eb;
+}
+
+.translate-toggle-circle {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  transform: translateX(0);
+  transition: transform 0.25s ease;
+}
+
+.translate-toggle.enabled .translate-toggle-circle {
+  transform: translateX(19px);
+}
+
+/* =========================================
+   PEOPLE SECTION HEADING
+========================================= */
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 15px;
+  min-width: 0;
+}
+
+.sidebar-see-all {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+
+  padding: 4px;
+
+  border: none;
+  background: transparent;
+  color: #7134eb;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.sidebar-see-all:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.sidebar-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  padding: 20px 10px;
+
+  color: #9992a8;
+  text-align: center;
+}
+
+.sidebar-empty-state svg {
+  width: 26px;
+  height: 26px;
+  color: #7134eb;
+  opacity: 0.65;
+}
+
+.sidebar-empty-state p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PEOPLE LIST
+========================================= */
+
+.discover-people-list {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.discover-person {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+/* =========================================
+   PERSON INFORMATION
+========================================= */
+
+.discover-person-info {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  color: inherit;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.discover-person-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 1px solid rgba(113, 52, 235, 0.3);
+  background: #eee8ff;
+}
+
+.discover-person-details {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.discover-person-name,
+.discover-person-location {
+  display: block;
+  max-width: 100%;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discover-person-name {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.discover-person-info:hover .discover-person-name {
+  text-decoration: underline;
+}
+
+.discover-person-location {
+  color: #9992a8;
+  font-size: 10px;
+}
+
+/* =========================================
+   FRIENDSHIP ACTION BUTTONS
+========================================= */
+
+.discover-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  flex-shrink: 0;
+
+  padding: 7px 9px;
+
+  border: none;
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.discover-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ADD FRIEND AND ACCEPT */
+
+.add-action,
+.accept-action {
+  background: #7134eb;
+  color: #ffffff;
+}
+
+.add-action:hover,
+.accept-action:hover {
+  background: #5d25d1;
+}
+
+/* CHAT */
+
+.chat-action {
+  background: rgba(113, 52, 235, 0.15);
+  color: #a98aff;
+}
+
+.chat-action:hover {
+  background: rgba(113, 52, 235, 0.25);
+}
+
+/* REQUEST SENT */
+
+.request-sent-label {
+  flex-shrink: 0;
+  color: #9992a8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================
+   LARGE DESKTOP SCREENS
+========================================= */
+
+@media (min-width: 1440px) {
+  .right-sidebar {
+    gap: 18px;
+  }
+
+  .sidebar-card {
+    padding: 20px;
+  }
+
+  .discover-people-list {
+    gap: 16px;
+  }
+}
+
+/* =========================================
+   LAPTOPS AND SMALL DESKTOPS
+========================================= */
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .right-sidebar {
+    gap: 12px;
+  }
+
+  .sidebar-card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .discover-person {
+    gap: 5px;
+  }
+
+  .discover-person-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .discover-action-btn {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .discover-person-info {
+    gap: 6px;
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1023px) {
+  .right-sidebar {
+    position: static;
+    top: auto;
+    width: 100%;
+  }
+
+  .sidebar-card {
+    padding: 18px;
+  }
+
+  .discover-people-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .discover-person {
+    min-width: 0;
+  }
+}
+
+/* =========================================
+   MOBILE PHONES
+========================================= */
+
+@media (max-width: 600px) {
+  .right-sidebar {
+    gap: 12px;
+  }
+
+  .sidebar-card {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .discover-people-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .discover-person-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .discover-action-btn {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .sidebar-title h3 {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .sidebar-card {
+    padding: 12px;
+  }
+
+  .discover-person {
+    gap: 5px;
+  }
+
+  .discover-person-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .discover-action-btn {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .language-select-wrapper {
+    padding: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.right-sidebar button:focus-visible,
+.right-sidebar select:focus-visible {
+  outline: 2px solid #9467f2;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   LIDA RIGHT SIDEBAR - RESPONSIVE LAYOUT
+========================================= */
+
+.right-sidebar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 16px;
+
+  position: sticky;
+  top: 88px;
+
+  box-sizing: border-box;
+}
+
+/* Prevent children from forcing sidebar wider */
+.right-sidebar *,
+.right-sidebar *::before,
+.right-sidebar *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SIDEBAR CARDS
+========================================= */
+
+.sidebar-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  padding: clamp(12px, 1.3vw, 20px);
+
+  border: 1px solid;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.right-sidebar.dark-mode .sidebar-card {
+  background: #262627;
+  border-color: #3b3945;
+  color: #ffffff;
+}
+
+.right-sidebar.light-mode .sidebar-card {
+  background: #ffffff;
+  border-color: #e9e5f0;
+  color: #292433;
+}
+
+/* =========================================
+   SECTION TITLES
+========================================= */
+
+.sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: #7134eb;
+}
+
+.sidebar-title h3 {
+  margin: 0;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   LANGUAGE SELECT
+========================================= */
+
+.language-select-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-top: 15px;
+  padding: 11px;
+
+  border: 1px solid;
+  border-radius: 12px;
+}
+
+.dark-mode .language-select-wrapper {
+  background: #1e1e20;
+  border-color: #41404b;
+}
+
+.light-mode .language-select-wrapper {
+  background: #f8f6fc;
+  border-color: #e8e3f0;
+}
+
+.language-select-label {
+  min-width: 0;
+  font-size: 11px;
+  color: #9992a8;
+}
+
+.language-select {
+  width: auto;
+  max-width: 60%;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: #7134eb;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   AUTO TRANSLATE
+========================================= */
+
+.auto-translate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding-top: 16px;
+}
+
+.auto-translate-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auto-translate-info span {
+  font-size: 11px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.auto-translate-info small {
+  color: #9992a8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.translate-toggle {
+  width: 43px;
+  height: 24px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+
+  padding: 3px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: #62616b;
+
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.translate-toggle.enabled {
+  background: #7134eb;
+}
+
+.translate-toggle-circle {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  transform: translateX(0);
+  transition: transform 0.25s ease;
+}
+
+.translate-toggle.enabled .translate-toggle-circle {
+  transform: translateX(19px);
+}
+
+/* =========================================
+   PEOPLE SECTION HEADING
+========================================= */
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 15px;
+  min-width: 0;
+}
+
+.sidebar-see-all {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+
+  padding: 4px;
+
+  border: none;
+  background: transparent;
+  color: #7134eb;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.sidebar-see-all:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.sidebar-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  padding: 20px 10px;
+
+  color: #9992a8;
+  text-align: center;
+}
+
+.sidebar-empty-state svg {
+  width: 26px;
+  height: 26px;
+  color: #7134eb;
+  opacity: 0.65;
+}
+
+.sidebar-empty-state p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PEOPLE LIST
+========================================= */
+
+.discover-people-list {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.discover-person {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+/* =========================================
+   PERSON INFORMATION
+========================================= */
+
+.discover-person-info {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  color: inherit;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.discover-person-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 1px solid rgba(113, 52, 235, 0.3);
+  background: #eee8ff;
+}
+
+.discover-person-details {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.discover-person-name,
+.discover-person-location {
+  display: block;
+  max-width: 100%;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discover-person-name {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.discover-person-info:hover .discover-person-name {
+  text-decoration: underline;
+}
+
+.discover-person-location {
+  color: #9992a8;
+  font-size: 10px;
+}
+
+/* =========================================
+   FRIENDSHIP ACTION BUTTONS
+========================================= */
+
+.discover-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  flex-shrink: 0;
+
+  padding: 7px 9px;
+
+  border: none;
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.discover-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ADD FRIEND AND ACCEPT */
+
+.add-action,
+.accept-action {
+  background: #7134eb;
+  color: #ffffff;
+}
+
+.add-action:hover,
+.accept-action:hover {
+  background: #5d25d1;
+}
+
+/* CHAT */
+
+.chat-action {
+  background: rgba(113, 52, 235, 0.15);
+  color: #a98aff;
+}
+
+.chat-action:hover {
+  background: rgba(113, 52, 235, 0.25);
+}
+
+/* REQUEST SENT */
+
+.request-sent-label {
+  flex-shrink: 0;
+  color: #9992a8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================
+   LARGE DESKTOP SCREENS
+========================================= */
+
+@media (min-width: 1440px) {
+  .right-sidebar {
+    gap: 18px;
+  }
+
+  .sidebar-card {
+    padding: 20px;
+  }
+
+  .discover-people-list {
+    gap: 16px;
+  }
+}
+
+/* =========================================
+   LAPTOPS AND SMALL DESKTOPS
+========================================= */
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .right-sidebar {
+    gap: 12px;
+  }
+
+  .sidebar-card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .discover-person {
+    gap: 5px;
+  }
+
+  .discover-person-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .discover-action-btn {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .discover-person-info {
+    gap: 6px;
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1023px) {
+  .right-sidebar {
+    position: static;
+    top: auto;
+    width: 100%;
+  }
+
+  .sidebar-card {
+    padding: 18px;
+  }
+
+  .discover-people-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .discover-person {
+    min-width: 0;
+  }
+}
+
+/* =========================================
+   MOBILE PHONES
+========================================= */
+
+@media (max-width: 600px) {
+  .right-sidebar {
+    gap: 12px;
+  }
+
+  .sidebar-card {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .discover-people-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .discover-person-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .discover-action-btn {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .sidebar-title h3 {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .sidebar-card {
+    padding: 12px;
+  }
+
+  .discover-person {
+    gap: 5px;
+  }
+
+  .discover-person-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .discover-action-btn {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .language-select-wrapper {
+    padding: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.right-sidebar button:focus-visible,
+.right-sidebar select:focus-visible {
+  outline: 2px solid #9467f2;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   LIDA RIGHT SIDEBAR - RESPONSIVE LAYOUT
+========================================= */
+
+.right-sidebar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 16px;
+
+  position: sticky;
+  top: 88px;
+
+  box-sizing: border-box;
+}
+
+/* Prevent children from forcing sidebar wider */
+.right-sidebar *,
+.right-sidebar *::before,
+.right-sidebar *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SIDEBAR CARDS
+========================================= */
+
+.sidebar-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  padding: clamp(12px, 1.3vw, 20px);
+
+  border: 1px solid;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.right-sidebar.dark-mode .sidebar-card {
+  background: #262627;
+  border-color: #3b3945;
+  color: #ffffff;
+}
+
+.right-sidebar.light-mode .sidebar-card {
+  background: #ffffff;
+  border-color: #e9e5f0;
+  color: #292433;
+}
+
+/* =========================================
+   SECTION TITLES
+========================================= */
+
+.sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: #7134eb;
+}
+
+.sidebar-title h3 {
+  margin: 0;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   LANGUAGE SELECT
+========================================= */
+
+.language-select-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-top: 15px;
+  padding: 11px;
+
+  border: 1px solid;
+  border-radius: 12px;
+}
+
+.dark-mode .language-select-wrapper {
+  background: #1e1e20;
+  border-color: #41404b;
+}
+
+.light-mode .language-select-wrapper {
+  background: #f8f6fc;
+  border-color: #e8e3f0;
+}
+
+.language-select-label {
+  min-width: 0;
+  font-size: 11px;
+  color: #9992a8;
+}
+
+.language-select {
+  width: auto;
+  max-width: 60%;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: #7134eb;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   AUTO TRANSLATE
+========================================= */
+
+.auto-translate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding-top: 16px;
+}
+
+.auto-translate-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auto-translate-info span {
+  font-size: 11px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.auto-translate-info small {
+  color: #9992a8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.translate-toggle {
+  width: 43px;
+  height: 24px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+
+  padding: 3px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: #62616b;
+
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.translate-toggle.enabled {
+  background: #7134eb;
+}
+
+.translate-toggle-circle {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  transform: translateX(0);
+  transition: transform 0.25s ease;
+}
+
+.translate-toggle.enabled .translate-toggle-circle {
+  transform: translateX(19px);
+}
+
+/* =========================================
+   PEOPLE SECTION HEADING
+========================================= */
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 15px;
+  min-width: 0;
+}
+
+.sidebar-see-all {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+
+  padding: 4px;
+
+  border: none;
+  background: transparent;
+  color: #7134eb;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.sidebar-see-all:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.sidebar-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  padding: 20px 10px;
+
+  color: #9992a8;
+  text-align: center;
+}
+
+.sidebar-empty-state svg {
+  width: 26px;
+  height: 26px;
+  color: #7134eb;
+  opacity: 0.65;
+}
+
+.sidebar-empty-state p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PEOPLE LIST
+========================================= */
+
+.discover-people-list {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.discover-person {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+/* =========================================
+   PERSON INFORMATION
+========================================= */
+
+.discover-person-info {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  color: inherit;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.discover-person-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 1px solid rgba(113, 52, 235, 0.3);
+  background: #eee8ff;
+}
+
+.discover-person-details {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.discover-person-name,
+.discover-person-location {
+  display: block;
+  max-width: 100%;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discover-person-name {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.discover-person-info:hover .discover-person-name {
+  text-decoration: underline;
+}
+
+.discover-person-location {
+  color: #9992a8;
+  font-size: 10px;
+}
+
+/* =========================================
+   FRIENDSHIP ACTION BUTTONS
+========================================= */
+
+.discover-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  flex-shrink: 0;
+
+  padding: 7px 9px;
+
+  border: none;
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.discover-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ADD FRIEND AND ACCEPT */
+
+.add-action,
+.accept-action {
+  background: #7134eb;
+  color: #ffffff;
+}
+
+.add-action:hover,
+.accept-action:hover {
+  background: #5d25d1;
+}
+
+/* CHAT */
+
+.chat-action {
+  background: rgba(113, 52, 235, 0.15);
+  color: #a98aff;
+}
+
+.chat-action:hover {
+  background: rgba(113, 52, 235, 0.25);
+}
+
+/* REQUEST SENT */
+
+.request-sent-label {
+  flex-shrink: 0;
+  color: #9992a8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================
+   LARGE DESKTOP SCREENS
+========================================= */
+
+@media (min-width: 1440px) {
+  .right-sidebar {
+    gap: 18px;
+  }
+
+  .sidebar-card {
+    padding: 20px;
+  }
+
+  .discover-people-list {
+    gap: 16px;
+  }
+}
+
+/* =========================================
+   LAPTOPS AND SMALL DESKTOPS
+========================================= */
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .right-sidebar {
+    gap: 12px;
+  }
+
+  .sidebar-card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .discover-person {
+    gap: 5px;
+  }
+
+  .discover-person-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .discover-action-btn {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .discover-person-info {
+    gap: 6px;
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1023px) {
+  .right-sidebar {
+    position: static;
+    top: auto;
+    width: 100%;
+  }
+
+  .sidebar-card {
+    padding: 18px;
+  }
+
+  .discover-people-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .discover-person {
+    min-width: 0;
+  }
+}
+
+/* =========================================
+   MOBILE PHONES
+========================================= */
+
+@media (max-width: 600px) {
+  .right-sidebar {
+    gap: 12px;
+  }
+
+  .sidebar-card {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .discover-people-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .discover-person-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .discover-action-btn {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .sidebar-title h3 {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .sidebar-card {
+    padding: 12px;
+  }
+
+  .discover-person {
+    gap: 5px;
+  }
+
+  .discover-person-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .discover-action-btn {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .language-select-wrapper {
+    padding: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.right-sidebar button:focus-visible,
+.right-sidebar select:focus-visible {
+  outline: 2px solid #9467f2;
+  outline-offset: 3px;
+}

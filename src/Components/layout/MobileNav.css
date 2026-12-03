@@ -1,0 +1,145 @@
+
+/* ==================================
+   LIDA MOBILE NAVIGATION
+================================== */
+
+.mobile-nav {
+  display: none;
+
+  position: fixed;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  min-height: 68px;
+
+  z-index: 100;
+
+  padding: 8px 10px;
+
+  align-items: center;
+  justify-content: space-around;
+
+  border-top: 1px solid;
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+/* DARK THEME */
+
+.mobile-nav.dark-mode {
+  background: rgba(30, 30, 32, 0.96);
+  border-color: #34343d;
+  color: #aaa5b7;
+}
+
+/* LIGHT THEME */
+
+.mobile-nav.light-mode {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: #e5e5eb;
+  color: #85808f;
+}
+
+/* NAVIGATION ITEM */
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  min-width: 55px;
+  padding: 6px 10px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: transparent;
+  color: inherit;
+
+  font-family: inherit;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.mobile-nav-item:hover {
+  background: rgba(113, 52, 235, 0.08);
+}
+
+/* ICON */
+
+.mobile-nav-icon {
+  width: 21px;
+  height: 21px;
+
+  transition: transform 0.2s ease;
+}
+
+/* LABEL */
+
+.mobile-nav-label {
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* ACTIVE ITEM */
+
+.mobile-nav-item.active {
+  color: #7134eb;
+}
+
+.mobile-nav-item.active .mobile-nav-icon {
+  transform: translateY(-2px);
+  stroke-width: 2.5px;
+}
+
+.mobile-nav-item.active .mobile-nav-label {
+  font-weight: 800;
+}
+
+/* ==================================
+   RESPONSIVE DESIGN
+================================== */
+
+/* TABLETS AND MOBILE */
+
+@media (max-width: 1023px) {
+  .mobile-nav {
+    display: flex;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+  .mobile-nav {
+    padding: 7px 4px;
+    min-height: 64px;
+  }
+
+  .mobile-nav-item {
+    min-width: 45px;
+    padding: 5px 6px;
+    gap: 3px;
+  }
+
+  .mobile-nav-icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  .mobile-nav-label {
+    font-size: 9px;
+  }
+}
+@media (max-width: 1023px) {
+  .main-content {
+    padding-bottom: 85px;
+  }
+}

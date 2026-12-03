@@ -1,0 +1,378 @@
+/* =================================
+   COMMENT SECTION
+================================= */
+
+.comment-section {
+  width: 100%;
+  padding-top: 14px;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* =================================
+   COMMENT LIST
+================================= */
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+/* =================================
+   COMMENT CARD
+================================= */
+
+.comment-card {
+  width: 100%;
+  padding: 12px;
+
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.dark-mode .comment-card {
+  background: #202027;
+  color: #f5f5f5;
+}
+
+.light-mode .comment-card {
+  background: #f5f5f7;
+  color: #222;
+}
+
+/* =================================
+   COMMENT HEADER
+================================= */
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.comment-author {
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.comment-language {
+  font-size: 10px;
+  color: #92929e;
+  flex-shrink: 0;
+}
+
+/* =================================
+   COMMENT TEXT
+================================= */
+
+.comment-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.comment-audio {
+  width: 100%;
+  max-width: 220px;
+  height: 34px;
+}
+
+/* =================================
+   COMMENT INPUT ROW
+================================= */
+
+.comment-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =================================
+   INPUT CONTAINER
+================================= */
+
+.comment-input-container {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+.dark-mode .comment-input-container {
+  background: #202027;
+}
+
+.light-mode .comment-input-container {
+  background: #f5f5f7;
+}
+
+/* =================================
+   VOICE-TO-TEXT BUTTON
+================================= */
+
+.comment-voice-text-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px;
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+  color: #7134eb;
+
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.comment-voice-text-btn:hover {
+  background: rgba(113, 52, 235, 0.12);
+}
+
+.comment-mic-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.comment-voice-text-btn.recording-active {
+  background: #ef4444;
+  color: white;
+  animation: comment-pulse 1s infinite;
+}
+
+/* =================================
+   COMMENT TEXT INPUT
+================================= */
+
+.comment-text-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+
+  padding: 3px 0;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  font-size: 12px;
+  color: inherit;
+}
+
+.comment-text-input::placeholder {
+  color: #92929e;
+}
+
+/* =================================
+   REPLY BUTTON
+================================= */
+
+.comment-reply-btn {
+  padding: 10px 15px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: #7134eb;
+  color: white;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+  flex-shrink: 0;
+
+  transition: background 0.2s ease;
+}
+
+.comment-reply-btn:hover {
+  background: #5f28ca;
+}
+
+/* =================================
+   VOICE NOTE BUTTON
+================================= */
+
+.comment-voice-note-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: #7134eb;
+  color: white;
+
+  cursor: pointer;
+  flex-shrink: 0;
+
+  transition: background 0.2s ease;
+}
+
+.comment-voice-note-btn:hover {
+  background: #5f28ca;
+}
+
+/* =================================
+   STOP RECORDING BUTTON
+================================= */
+
+.comment-stop-recording-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 10px 12px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: #dc2626;
+  color: white;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+  flex-shrink: 0;
+
+  animation: comment-pulse 1s infinite;
+}
+
+.comment-square-icon {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+/* =================================
+   PULSE ANIMATION
+================================= */
+
+@keyframes comment-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+  .comment-section {
+    gap: 10px;
+  }
+
+  .comment-card {
+    padding: 10px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 480px) {
+  .comment-input-row {
+    gap: 6px;
+  }
+
+  .comment-input-container {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .comment-text-input {
+    font-size: 11px;
+  }
+
+  .comment-reply-btn {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .comment-voice-note-btn {
+    padding: 9px;
+  }
+
+  .comment-stop-recording-btn {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+}
+
+/* =================================
+   SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 350px) {
+  .comment-input-row {
+    gap: 5px;
+  }
+
+  .comment-input-container {
+    padding: 7px;
+  }
+
+  .comment-text-input {
+    font-size: 10px;
+  }
+
+  .comment-reply-btn {
+    padding: 8px 9px;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .comment-voice-text-btn,
+  .comment-reply-btn,
+  .comment-voice-note-btn {
+    transition: none;
+  }
+
+  .comment-voice-text-btn.recording-active,
+  .comment-stop-recording-btn {
+    animation: none;
+  }
+}

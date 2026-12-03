@@ -1,0 +1,345 @@
+
+/* ================================
+   CHAT INPUT BAR
+================================ */
+
+.chat-input-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+  box-sizing: border-box;
+}
+
+/* Theme styles */
+
+.chat-input-bar.dark-mode {
+  background: #17171d;
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.chat-input-bar.light-mode {
+  background: #ffffff;
+  border-top-color: #e5e7eb;
+}
+
+/* Hidden file input */
+
+.chat-hidden-file-input {
+  display: none;
+}
+
+/* Shared icon */
+
+.chat-input-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ================================
+   ATTACHMENT BUTTON
+================================ */
+
+.chat-attach-btn {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dark-mode .chat-attach-btn {
+  background: #25252d;
+  color: #d1d1d8;
+}
+
+.light-mode .chat-attach-btn {
+  background: #f3f4f6;
+  color: #555;
+}
+
+.chat-attach-btn:hover {
+  border-color: #7134eb;
+  color: #7134eb;
+  transform: translateY(-1px);
+}
+
+/* ================================
+   MESSAGE INPUT CONTAINER
+================================ */
+
+.chat-message-input-container {
+  min-width: 0;
+  flex: 1;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 16px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dark-mode .chat-message-input-container {
+  background: #25252d;
+}
+
+.light-mode .chat-message-input-container {
+  background: #f8f8fa;
+}
+
+.chat-message-input-container:focus-within {
+  border-color: #7134eb;
+  box-shadow: 0 0 0 3px rgba(113, 52, 235, 0.12);
+}
+
+/* ================================
+   VOICE TO TEXT BUTTON
+================================ */
+
+.chat-voice-text-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #7134eb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-voice-text-btn:hover {
+  background: rgba(113, 52, 235, 0.12);
+}
+
+.chat-voice-text-btn.chat-recording-active {
+  background: #ef4444;
+  color: #ffffff;
+  animation: chatVoicePulse 1.2s infinite;
+}
+
+/* ================================
+   MESSAGE TEXT INPUT
+================================ */
+
+.chat-message-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.dark-mode .chat-message-input {
+  color: #ffffff;
+}
+
+.light-mode .chat-message-input {
+  color: #222222;
+}
+
+.chat-message-input::placeholder {
+  color: #92929b;
+  opacity: 1;
+}
+
+/* ================================
+   EMOJI BUTTON
+================================ */
+
+.chat-emoji-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #92929b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-emoji-btn:hover {
+  color: #7134eb;
+  background: rgba(113, 52, 235, 0.1);
+}
+
+/* ================================
+   SEND BUTTON
+================================ */
+
+.chat-send-btn,
+.chat-voice-note-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #7134eb;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-send-btn:hover,
+.chat-voice-note-btn:hover {
+  background: #5f28ca;
+  transform: translateY(-2px);
+}
+
+.chat-send-btn:active,
+.chat-voice-note-btn:active {
+  transform: scale(0.94);
+}
+
+/* ================================
+   STOP RECORDING BUTTON
+================================ */
+
+.chat-stop-recording-btn {
+  min-width: 75px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  border: none;
+  border-radius: 25px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  animation: chatVoicePulse 1.2s infinite;
+  transition: background 0.2s ease;
+}
+
+.chat-stop-recording-btn:hover {
+  background: #b91c1c;
+}
+
+.chat-stop-icon {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+/* ================================
+   ANIMATIONS
+================================ */
+
+@keyframes chatVoicePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35);
+  }
+
+  70% {
+    box-shadow: 0 0 0 7px rgba(239, 68, 68, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+.chat-input-bar button:focus-visible {
+  outline: 2px solid #7134eb;
+  outline-offset: 3px;
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .chat-input-bar {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .chat-attach-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .chat-message-input-container {
+    height: 44px;
+    gap: 7px;
+    padding: 0 9px;
+  }
+
+  .chat-send-btn,
+  .chat-voice-note-btn {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .chat-input-bar {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .chat-attach-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .chat-message-input-container {
+    height: 42px;
+    gap: 5px;
+    padding: 0 7px;
+  }
+
+  .chat-message-input {
+    font-size: 12px;
+  }
+
+  .chat-send-btn,
+  .chat-voice-note-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .chat-input-icon {
+    width: 16px;
+    height: 16px;
+  }
+}

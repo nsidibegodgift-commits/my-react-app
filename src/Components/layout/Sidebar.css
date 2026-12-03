@@ -1,0 +1,409 @@
+
+/* =========================================
+   LIDA SIDEBAR - MAIN CONTAINER
+========================================= */
+
+.app-sidebar {
+  display: none;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: calc(100vh - 110px);
+
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: start;
+  gap: 24px;
+
+  position: sticky;
+  top: 88px;
+
+  padding: 4px 0 12px;
+
+  box-sizing: border-box;
+}
+
+/* Show sidebar on desktop */
+
+@media (min-width: 1024px) {
+  .app-sidebar {
+    display: flex;
+  }
+}
+
+/* Prevent children from causing overflow */
+
+.app-sidebar *,
+.app-sidebar *::before,
+.app-sidebar *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   DARK AND LIGHT THEMES
+========================================= */
+
+.app-sidebar.dark-mode {
+  color: #ffffff;
+}
+
+.app-sidebar.light-mode {
+  color: #292433;
+}
+
+/* =========================================
+   NAVIGATION CONTAINER
+========================================= */
+
+.sidebar-navigation {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* =========================================
+   NAVIGATION BUTTONS
+========================================= */
+
+.sidebar-nav-item {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 11px 12px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: transparent;
+  color: #9992a8;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Dark theme hover */
+
+.app-sidebar.dark-mode .sidebar-nav-item:hover:not(.active) {
+  background: rgba(113, 52, 235, 0.12);
+  color: #c4adff;
+}
+
+/* Light theme hover */
+
+.app-sidebar.light-mode .sidebar-nav-item:hover:not(.active) {
+  background: rgba(113, 52, 235, 0.08);
+  color: #7134eb;
+}
+
+/* =========================================
+   ACTIVE NAVIGATION
+========================================= */
+
+.sidebar-nav-item.active {
+  background: #7134eb;
+  color: #ffffff;
+
+  font-weight: 750;
+
+  border-color: rgba(255, 255, 255, 0.08);
+
+  box-shadow: 0 5px 15px rgba(113, 52, 235, 0.18);
+}
+
+.sidebar-nav-item.active:hover {
+  background: #612bd6;
+}
+
+.sidebar-nav-item:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   NAVIGATION CONTENT
+========================================= */
+
+.sidebar-nav-content {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+/* Navigation icons */
+
+.sidebar-nav-icon {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  stroke-width: 2;
+}
+
+/* Navigation labels */
+
+.sidebar-nav-content span {
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================
+   FRIEND REQUEST BADGE
+========================================= */
+
+.sidebar-request-badge {
+  min-width: 21px;
+  height: 21px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  padding: 0 6px;
+
+  border-radius: 20px;
+
+  background: #ffffff;
+  color: #7134eb;
+
+  font-size: 10px;
+  font-weight: 850;
+}
+
+/* =========================================
+   BOTTOM SECTION
+========================================= */
+
+.sidebar-bottom {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* =========================================
+   SECURITY CARD
+========================================= */
+
+.sidebar-security-card {
+  width: 100%;
+  min-width: 0;
+
+  padding: 14px;
+
+  border: 1px solid;
+  border-radius: 15px;
+
+  transition: border-color 0.2s ease;
+}
+
+.app-sidebar.dark-mode .sidebar-security-card {
+  background: #262627;
+  border-color: #3b3945;
+}
+
+.app-sidebar.light-mode .sidebar-security-card {
+  background: #ffffff;
+  border-color: #e9e5f0;
+}
+
+/* Security heading */
+
+.sidebar-security-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 9px;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.sidebar-security-heading svg {
+  width: 17px;
+  height: 17px;
+
+  color: #7134eb;
+  flex-shrink: 0;
+}
+
+/* Security description */
+
+.sidebar-security-card p {
+  margin: 0;
+
+  color: #9992a8;
+
+  font-size: 10px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   LOGOUT BUTTON
+========================================= */
+
+.sidebar-logout-btn {
+  width: 100%;
+  min-height: 43px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 11px 13px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: transparent;
+  color: #ef6666;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sidebar-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.12);
+  transform: translateX(2px);
+}
+
+.sidebar-logout-btn svg {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   LAPTOP RESPONSIVENESS
+========================================= */
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .app-sidebar {
+    gap: 18px;
+    top: 82px;
+  }
+
+  .sidebar-nav-item {
+    min-height: 42px;
+    padding: 10px 9px;
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .sidebar-nav-content {
+    gap: 8px;
+  }
+
+  .sidebar-nav-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sidebar-security-card {
+    padding: 11px;
+  }
+
+  .sidebar-security-heading {
+    font-size: 10px;
+  }
+
+  .sidebar-security-card p {
+    font-size: 9px;
+  }
+
+  .sidebar-logout-btn {
+    padding: 10px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   LARGE DESKTOP SCREENS
+========================================= */
+
+@media (min-width: 1440px) {
+  .app-sidebar {
+    gap: 26px;
+  }
+
+  .sidebar-navigation {
+    gap: 7px;
+  }
+
+  .sidebar-nav-item {
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .sidebar-nav-icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  .sidebar-security-card {
+    padding: 16px;
+  }
+}
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
+@media (max-width: 1023px) {
+  .app-sidebar {
+    display: none;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.sidebar-nav-item:focus-visible,
+.sidebar-logout-btn:focus-visible {
+  outline: 2px solid #9467f2;
+  outline-offset: 3px;
+}

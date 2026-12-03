@@ -1,0 +1,464 @@
+
+/* =================================
+   POST COMPOSER
+================================= */
+
+.post-composer {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 24px;
+
+  box-sizing: border-box;
+}
+
+.post-composer.dark-mode {
+  background: #18181f;
+  color: #f5f5f5;
+}
+
+.post-composer.light-mode {
+  background: #ffffff;
+  color: #222222;
+}
+
+/* =================================
+   INPUT ROW
+================================= */
+
+.composer-input-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* =================================
+   USER AVATAR
+================================= */
+
+.composer-avatar {
+  width: 36px;
+  height: 36px;
+
+  margin-top: 4px;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  flex-shrink: 0;
+}
+
+/* =================================
+   TEXT CONTAINER
+================================= */
+
+.composer-text-container {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  padding: 10px 14px;
+
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 16px;
+
+  box-sizing: border-box;
+}
+
+.dark-mode .composer-text-container {
+  background: #202027;
+}
+
+.light-mode .composer-text-container {
+  background: #f5f5f7;
+}
+
+/* =================================
+   VOICE TO TEXT BUTTON
+================================= */
+
+.composer-voice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 3px;
+  padding: 6px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+  color: #7134eb;
+
+  cursor: pointer;
+  flex-shrink: 0;
+
+  transition: background 0.2s ease;
+}
+
+.composer-voice-btn:hover {
+  background: rgba(113, 52, 235, 0.15);
+}
+
+.composer-mic-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.composer-voice-btn.recording-active {
+  background: #ef4444;
+  color: #ffffff;
+  animation: composer-pulse 1s infinite;
+}
+
+/* =================================
+   TEXTAREA
+================================= */
+
+.composer-textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+
+  padding: 4px 0;
+
+  border: none;
+  outline: none;
+  resize: none;
+
+  background: transparent;
+  color: inherit;
+
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.composer-textarea::placeholder {
+  color: #92929e;
+}
+
+/* =================================
+   MEDIA PREVIEW
+================================= */
+
+.composer-media-preview {
+  position: relative;
+
+  width: 100%;
+  max-height: 240px;
+
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 16px;
+
+  background: #000000;
+  overflow: hidden;
+}
+
+.composer-preview-media {
+  display: block;
+
+  width: 100%;
+  max-height: 240px;
+
+  object-fit: cover;
+}
+
+/* =================================
+   REMOVE MEDIA BUTTON
+================================= */
+
+.composer-remove-media-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.composer-remove-media-btn:hover {
+  background: #dc2626;
+}
+
+.composer-remove-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* =================================
+   COMPOSER FOOTER
+================================= */
+
+.composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  width: 100%;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+  box-sizing: border-box;
+}
+
+.composer-footer-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  min-width: 0;
+}
+
+/* =================================
+   FILE INPUT
+================================= */
+
+.composer-file-input {
+  display: none;
+}
+
+/* =================================
+   UPLOAD BUTTON
+================================= */
+
+.composer-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 5px 0;
+
+  border: none;
+  background: transparent;
+
+  color: #92929e;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.composer-upload-btn:hover {
+  color: #7134eb;
+}
+
+.composer-upload-icon {
+  width: 17px;
+  height: 17px;
+  color: #7134eb;
+}
+
+/* =================================
+   LANGUAGE SELECT
+================================= */
+
+.composer-language-select {
+  max-width: 150px;
+  padding: 5px 3px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: #7134eb;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.composer-language-option {
+  background: #ffffff;
+  color: #222222;
+}
+
+.dark-mode .composer-language-option {
+  background: #262627;
+  color: #ffffff;
+}
+
+/* =================================
+   POST BUTTON
+================================= */
+
+.composer-submit-btn {
+  padding: 10px 25px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #7134eb;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+  flex-shrink: 0;
+
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.composer-submit-btn:hover:not(:disabled) {
+  background: #5f28ca;
+}
+
+.composer-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =================================
+   RECORDING ANIMATION
+================================= */
+
+@keyframes composer-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+  .post-composer {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .composer-footer-left {
+    gap: 12px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 480px) {
+  .post-composer {
+    padding: 13px;
+    gap: 12px;
+  }
+
+  .composer-input-row {
+    gap: 9px;
+  }
+
+  .composer-avatar {
+    width: 33px;
+    height: 33px;
+  }
+
+  .composer-text-container {
+    padding: 9px;
+    gap: 6px;
+  }
+
+  .composer-textarea {
+    font-size: 12px;
+  }
+
+  .composer-footer {
+    align-items: flex-start;
+  }
+
+  .composer-footer-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .composer-upload-btn {
+    font-size: 11px;
+  }
+
+  .composer-language-select {
+    max-width: 125px;
+    font-size: 11px;
+  }
+
+  .composer-submit-btn {
+    width: 100%;
+    padding: 11px;
+  }
+}
+
+/* =================================
+   SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 350px) {
+  .post-composer {
+    padding: 10px;
+  }
+
+  .composer-upload-btn {
+    font-size: 10px;
+  }
+
+  .composer-footer-left {
+    gap: 8px;
+  }
+
+  .composer-language-select {
+    max-width: 110px;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+.post-composer button:focus-visible,
+.post-composer select:focus-visible {
+  outline: 2px solid #7134eb;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-composer button {
+    transition: none;
+  }
+
+  .composer-voice-btn.recording-active {
+    animation: none;
+  }
+}

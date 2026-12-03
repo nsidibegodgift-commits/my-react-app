@@ -1,0 +1,266 @@
+
+/* Full-screen call overlay */
+.call-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 24px;
+
+  background: rgba(0, 0, 0, 0.94);
+  color: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Call header */
+.call-header {
+  width: 100%;
+  padding-top: 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  text-align: center;
+}
+
+.call-type-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 14px;
+  border-radius: 30px;
+
+  background: #7134eb;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.call-target-name {
+  margin: 8px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.call-duration {
+  margin: 0;
+  color: #d1d5db;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Video container */
+.call-video-container {
+  position: relative;
+
+  width: 100%;
+  max-width: 650px;
+  aspect-ratio: 16 / 9;
+
+  background: #1e1e20;
+  border: 1px solid #414148;
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.call-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Camera off display */
+.call-camera-off {
+  position: absolute;
+  inset: 0;
+
+  background: #262627;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.call-avatar {
+  width: 90px;
+  height: 90px;
+
+  border-radius: 50%;
+  background: #7134eb;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Call control buttons */
+.call-controls {
+  width: 100%;
+  padding-bottom: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.call-control-btn {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #29292e;
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.call-control-btn:hover {
+  background: #414148;
+  transform: translateY(-2px);
+}
+
+.call-control-active {
+  background: #ef4444;
+}
+
+.call-control-active:hover {
+  background: #dc2626;
+}
+
+.call-screen-sharing {
+  background: #7134eb;
+}
+
+.call-screen-sharing:hover {
+  background: #5d25d0;
+}
+
+.call-control-icon {
+  width: 21px;
+  height: 21px;
+}
+
+/* End call button */
+.call-end-btn {
+  padding: 17px 26px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: #dc2626;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.call-end-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .call-overlay {
+    padding: 20px;
+  }
+
+  .call-video-container {
+    max-width: 100%;
+  }
+
+  .call-controls {
+    gap: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+  .call-overlay {
+    padding: 16px;
+  }
+
+  .call-header {
+    padding-top: 20px;
+  }
+
+  .call-target-name {
+    font-size: 22px;
+  }
+
+  .call-video-container {
+    border-radius: 18px;
+  }
+
+  .call-controls {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 20px;
+  }
+
+  .call-control-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .call-end-btn {
+    padding: 15px 22px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 350px) {
+  .call-controls {
+    gap: 8px;
+  }
+
+  .call-control-btn {
+    width: 46px;
+    height: 46px;
+  }
+
+  .call-end-btn {
+    padding: 14px 18px;
+  }
+}

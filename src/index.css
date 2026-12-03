@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #daba08;
+    --secondary: #7a2828;
+
+    /* optional extras that are handy */
+    --background: rgb(255, 249, 232);
+    --text: #7a2828;
+    --sub: #b3b2b2;
+    --primary-light: #fffcfc;
+}

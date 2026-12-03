@@ -1,0 +1,226 @@
+
+/* =================================
+   APP GLOBAL LAYOUT
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-shell.dark-mode {
+  background: #111116;
+  color: #f5f5f5;
+}
+
+.app-shell.light-mode {
+  background: #f5f6fa;
+  color: #20202a;
+}
+
+/* =================================
+   MAIN THREE-COLUMN LAYOUT
+================================= */
+
+.app-layout {
+  display: grid;
+
+  grid-template-columns:
+    220px
+    minmax(0, 1fr)
+    280px;
+
+  grid-template-areas: "left main right";
+
+  gap: 22px;
+
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+  padding: 24px;
+
+  align-items: start;
+}
+
+/* Left sidebar */
+.app-layout > .app-sidebar {
+  grid-area: left;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Main content */
+.app-main {
+  grid-area: main;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Right sidebar */
+.app-layout > .right-sidebar {
+  grid-area: right;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Prevent children from forcing the grid wider */
+.app-main > *,
+.app-layout > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* =================================
+   MEDIUM LAPTOPS
+   1024px - 1279px
+================================= */
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+
+  .app-layout {
+    grid-template-columns: 195px minmax(0, 1fr);
+
+    grid-template-areas:
+      "left main"
+      "right right";
+
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .app-layout > .right-sidebar {
+    width: 100%;
+  }
+}
+
+/* =================================
+   TABLETS
+   768px - 1023px
+================================= */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  .app-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+      "main"
+      "right";
+
+    gap: 22px;
+    padding: 20px;
+  }
+
+  .app-layout > .app-sidebar {
+    display: none;
+  }
+
+  .app-main {
+    width: 100%;
+  }
+
+  .app-layout > .right-sidebar {
+    width: 100%;
+  }
+}
+
+/* =================================
+   MOBILE
+   481px - 767px
+================================= */
+
+@media (max-width: 767px) {
+
+  .app-layout {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    gap: 18px;
+
+    padding: 14px 12px 95px;
+  }
+
+  .app-layout > .app-sidebar {
+    display: none;
+  }
+
+  .app-main {
+    width: 100%;
+    gap: 16px;
+  }
+
+  .app-layout > .right-sidebar {
+    width: 100%;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+   360px - 480px
+================================= */
+
+@media (max-width: 480px) {
+
+  .app-layout {
+    padding: 12px 10px 95px;
+    gap: 16px;
+  }
+
+  .app-main {
+    gap: 14px;
+  }
+}
+
+/* =================================
+   VERY SMALL MOBILE
+================================= */
+
+@media (max-width: 359px) {
+
+  .app-layout {
+    padding: 10px 8px 95px;
+  }
+
+  .app-main {
+    gap: 12px;
+  }
+}
+
+/* =================================
+   LARGE DESKTOP
+================================= */
+
+@media (min-width: 1440px) {
+
+  .app-layout {
+    gap: 26px;
+    padding: 28px;
+  }
+}

@@ -1,0 +1,24 @@
+body{
+    background-color: var(--background);
+}
+
+.containers{
+    /* border: 1px solid var(--primary-light); */
+    background-color: var(--primary-light);
+    border-radius: 12px;
+    width: 700px;
+    margin: 100px auto;
+    display: flex;              /* puts .img and .form side by side */
+    align-items: stretch;       /* makes both sides the same height */
+    overflow: hidden;           /* keeps the corners clean if you round them */
+}
+
+.containers .img{
+    flex: 1;                    /* takes the left half */
+    background-color: var(--primary);
+}
+
+.containers .form{
+    flex: 1;                    /* takes the right half */
+    padding: 20px;
+}

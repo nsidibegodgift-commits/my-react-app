@@ -1,0 +1,380 @@
+
+/* =================================
+   POST CARD
+================================= */
+
+.post-card {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 24px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.post-card.dark-mode {
+  background: #18181f;
+  color: #f5f5f5;
+}
+
+.post-card.light-mode {
+  background: #ffffff;
+  color: #222222;
+}
+
+/* =================================
+   POST HEADER
+================================= */
+
+.post-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.post-author-avatar {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  flex-shrink: 0;
+}
+
+.post-author-info {
+  min-width: 0;
+}
+
+.post-author-name {
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.post-author-meta {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #92929e;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =================================
+   LISTEN BUTTON
+================================= */
+
+.post-listen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 7px 12px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: rgba(113, 52, 235, 0.15);
+  color: #7134eb;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+  flex-shrink: 0;
+
+  transition: background 0.2s ease;
+}
+
+.post-listen-btn:hover {
+  background: rgba(113, 52, 235, 0.25);
+}
+
+/* =================================
+   TRANSLATION INFORMATION
+================================= */
+
+.post-translation-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  font-size: 11px;
+}
+
+.post-translation-label {
+  color: #7134eb;
+  font-weight: 700;
+}
+
+.post-original-toggle {
+  padding: 0;
+  border: none;
+
+  background: transparent;
+  color: #92929e;
+
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.post-original-toggle:hover {
+  color: #7134eb;
+  text-decoration: underline;
+}
+
+/* =================================
+   POST CONTENT
+================================= */
+
+.post-content {
+  margin: 0;
+
+  font-size: 14px;
+  line-height: 1.75;
+
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* =================================
+   POST MEDIA
+================================= */
+
+.post-media-container {
+  width: 100%;
+  max-height: 420px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+
+  overflow: hidden;
+}
+
+.post-media {
+  display: block;
+
+  width: 100%;
+  max-height: 420px;
+
+  object-fit: cover;
+}
+
+/* =================================
+   POST ACTIONS
+================================= */
+
+.post-actions {
+  width: 100%;
+  padding-top: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+  box-sizing: border-box;
+}
+
+.post-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 7px 10px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+  color: #92929e;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.post-action-btn:hover {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.post-action-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* =================================
+   ACTIVE LIKE / SAVE
+================================= */
+
+.post-action-btn.post-action-active {
+  color: #7134eb;
+  background: rgba(113, 52, 235, 0.12);
+}
+
+.post-icon-filled {
+  fill: currentColor;
+}
+
+/* =================================
+   DARK MODE ACTIONS
+================================= */
+
+.post-card.dark-mode .post-action-btn:not(.post-action-active) {
+  color: #a1a1aa;
+}
+
+/* =================================
+   LIGHT MODE ACTIONS
+================================= */
+
+.post-card.light-mode .post-action-btn:not(.post-action-active) {
+  color: #71717a;
+}
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+  .post-card {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .post-actions {
+    gap: 3px;
+  }
+
+  .post-action-btn {
+    padding: 7px;
+    font-size: 11px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 480px) {
+  .post-card {
+    padding: 13px;
+    gap: 12px;
+  }
+
+  .post-author {
+    gap: 9px;
+  }
+
+  .post-author-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .post-author-name {
+    font-size: 13px;
+  }
+
+  .post-author-meta {
+    font-size: 10px;
+  }
+
+  .post-listen-btn {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .post-content {
+    font-size: 13px;
+  }
+
+  .post-actions {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .post-action-btn {
+    gap: 4px;
+    padding: 7px 6px;
+    font-size: 10px;
+  }
+
+  .post-action-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .post-save-btn span {
+    display: none;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 350px) {
+  .post-card {
+    padding: 11px;
+  }
+
+  .post-listen-btn {
+    padding: 6px 8px;
+  }
+
+  .post-action-btn {
+    gap: 3px;
+    padding: 6px 4px;
+    font-size: 9px;
+  }
+
+  .post-action-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+.post-card button:focus-visible {
+  outline: 2px solid #7134eb;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-card button {
+    transition: none;
+  }
+}

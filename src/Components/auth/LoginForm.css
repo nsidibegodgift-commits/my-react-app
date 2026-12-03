@@ -1,0 +1,248 @@
+
+/* =================================
+   LIDA LOGIN FORM
+================================= */
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* DARK AND LIGHT THEMES */
+
+.login-form.dark-mode {
+  color: #ffffff;
+}
+
+.login-form.light-mode {
+  color: #25212e;
+}
+
+/* =================================
+   INPUT FIELDS
+================================= */
+
+.login-field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-field label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-field input {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #dedbe6;
+  border-radius: 11px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.25s ease;
+}
+
+/* DARK INPUTS */
+
+.login-form.dark-mode .login-field input {
+  background: #25232c;
+  border-color: #403b4a;
+  color: #ffffff;
+}
+
+.login-form.dark-mode .login-field input::placeholder {
+  color: #9993a6;
+}
+
+/* LIGHT INPUTS */
+
+.login-form.light-mode .login-field input {
+  background: #ffffff;
+  border-color: #e2dfeb;
+  color: #25212e;
+}
+
+.login-form.light-mode .login-field input::placeholder {
+  color: #a29daf;
+}
+
+/* INPUT FOCUS */
+
+.login-field input:focus {
+  border-color: #7134eb;
+  box-shadow: 0 0 0 3px rgba(113, 52, 235, 0.13);
+}
+
+/* =================================
+   PASSWORD HEADING
+================================= */
+
+.login-password-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.login-forgot-btn {
+  border: none;
+  background: transparent;
+  color: #7134eb;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-forgot-btn:hover {
+  text-decoration: underline;
+}
+
+/* =================================
+   MAIN LOGIN BUTTON
+================================= */
+
+.login-submit-btn {
+  width: 100%;
+  min-height: 49px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7134eb, #925cf5);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 5px 15px rgba(113, 52, 235, 0.2);
+}
+
+.login-submit-btn:hover {
+  background: linear-gradient(135deg, #6028d5, #7134eb);
+  transform: translateY(-2px);
+}
+
+.login-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =================================
+   SOCIAL LOGIN
+================================= */
+
+.login-social-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.login-social-btn {
+  min-height: 47px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #dedbe6;
+  border-radius: 11px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.login-form.dark-mode .login-social-btn {
+  border-color: #403b4a;
+}
+
+.login-social-btn:hover {
+  border-color: #7134eb;
+  background: rgba(113, 52, 235, 0.08);
+}
+
+.google-icon {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.apple-icon {
+  font-size: 17px;
+}
+
+/* =================================
+   CREATE ACCOUNT
+================================= */
+
+.login-create-account {
+  padding-top: 18px;
+  border-top: 1px solid #dedbe6;
+  display: flex;
+  justify-content: center;
+}
+
+.login-form.dark-mode .login-create-account {
+  border-color: #403b4a;
+}
+
+.login-create-account button {
+  padding: 11px 24px;
+  border: none;
+  border-radius: 11px;
+  background: rgba(113, 52, 235, 0.12);
+  color: #7134eb;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.login-create-account button:hover {
+  background: #7134eb;
+  color: #ffffff;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+  .login-form {
+    gap: 17px;
+  }
+
+  .login-social-buttons {
+    gap: 9px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .login-form {
+    gap: 17px;
+  }
+
+  .login-social-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .login-field input {
+    min-height: 48px;
+  }
+
+  .login-submit-btn {
+    min-height: 50px;
+  }
+
+}

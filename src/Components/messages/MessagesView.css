@@ -1,0 +1,49 @@
+.messages-view {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  min-height: 540px;
+  height: 100%;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 18px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.messages-view > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Chat list */
+.messages-view > .chat-list {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+  border-right: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+/* Chat window */
+.messages-view > .chat-window {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+
+/* Tablet and mobile */
+@media (max-width: 767px) {
+  .messages-view {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 600px;
+  }
+
+  .messages-view > .chat-list,
+  .messages-view > .chat-window {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}

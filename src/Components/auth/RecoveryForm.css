@@ -1,0 +1,167 @@
+
+/* ================================
+   RECOVERY FORMS
+================================ */
+
+.recovery-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Form fields */
+
+.recovery-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.recovery-form-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* Input fields */
+
+.recovery-form-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 15px;
+  border: 1px solid;
+  border-radius: 12px;
+  outline: none;
+  font-size: 13px;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recovery-code-input {
+  letter-spacing: 5px;
+  font-weight: 600;
+}
+
+.recovery-form-input::placeholder {
+  letter-spacing: normal;
+  font-weight: 400;
+  opacity: 0.55;
+}
+
+.recovery-form-input:focus {
+  border-color: #7134eb;
+  box-shadow: 0 0 0 3px rgba(113, 52, 235, 0.14);
+}
+
+/* Form buttons */
+
+.recovery-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.recovery-primary-btn,
+.recovery-cancel-btn {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.recovery-primary-btn {
+  border: 1px solid #7134eb;
+  background: #7134eb;
+  color: #ffffff;
+}
+
+.recovery-primary-btn:hover:not(:disabled) {
+  background: #5e25d0;
+  border-color: #5e25d0;
+  transform: translateY(-1px);
+}
+
+.recovery-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.recovery-cancel-btn {
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  background: transparent;
+  color: inherit;
+}
+
+.recovery-cancel-btn:hover {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.recovery-full-btn {
+  width: 100%;
+}
+
+/* ================================
+   DARK THEME
+================================ */
+
+.recovery-form.dark-mode .recovery-form-label {
+  color: #e5e7eb;
+}
+
+.recovery-form.dark-mode .recovery-form-input {
+  background: #202027;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.recovery-form.dark-mode .recovery-form-input:focus {
+  border-color: #8958f5;
+}
+
+/* ================================
+   LIGHT THEME
+================================ */
+
+.recovery-form.light-mode .recovery-form-label {
+  color: #374151;
+}
+
+.recovery-form.light-mode .recovery-form-input {
+  background: #ffffff;
+  border-color: #e2e5eb;
+  color: #1f2937;
+}
+
+.recovery-form.light-mode .recovery-form-input:focus {
+  border-color: #7134eb;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 480px) {
+  .recovery-form {
+    gap: 16px;
+  }
+
+  .recovery-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .recovery-primary-btn,
+  .recovery-cancel-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}

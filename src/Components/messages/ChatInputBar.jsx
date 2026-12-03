@@ -1,0 +1,114 @@
+
+import { useRef } from 'react';
+import { Paperclip, Mic, Smile, Send, Square } from 'lucide-react';
+import './ChatInputBar.css';
+
+export default function ChatInputBar({
+  theme,
+  chat,
+  voice,
+  recorder,
+  preferredLanguage
+}) {
+  const isDark = theme?.isDark;
+  const chatFileInputRef = useRef(null);
+
+  return (
+    <div className={`chat-input-bar ${isDark ? 'dark-mode' : 'light-mode'}`}>
+
+      {/* Hidden file input */}
+      <input
+        ref={chatFileInputRef}
+        type="file"
+        onChange={chat.handleChatFileUpload}
+        className="chat-hidden-file-input"
+      />
+
+      {/* Attachment button */}
+      <button
+        type="button"
+        onClick={() => chatFileInputRef.current?.click()}
+        className="chat-attach-btn"
+        title="Attach Photo, Video or File"
+      >
+        <Paperclip className="chat-input-icon" />
+      </button>
+
+      {/* Message input container */}
+      <div className="chat-message-input-container">
+
+        {/* Voice-to-text button */}
+        <button
+          type="button"
+          onClick={() =>
+            voice.toggleVoiceToText('chat', chat.appendToChatInput)
+          }
+          title="Voice-to-Text"
+          className={`chat-voice-text-btn ${
+            voice.activeVoiceToTextTarget === 'chat'
+              ? 'chat-recording-active'
+              : ''
+          }`}
+        >
+          <Mic className="chat-input-icon" />
+        </button>
+
+        {/* Message input */}
+        <input
+          type="text"
+          value={chat.chatInput}
+          onChange={(e) => chat.handleChatInputChange(e.target.value)}
+          onKeyDown={(e) =>
+            e.key === 'Enter' &&
+            chat.handleSendChatMessage({ text: chat.chatInput })
+          }
+          placeholder={`Message in ${preferredLanguage}...`}
+          className="chat-message-input"
+        />
+
+        {/* Emoji button */}
+        <button
+          type="button"
+          onClick={() => chat.setShowEmojiPicker(!chat.showEmojiPicker)}
+          className="chat-emoji-btn"
+          title="Open emoji picker"
+        >
+          <Smile className="chat-input-icon" />
+        </button>
+      </div>
+
+      {/* Send message or record voice note */}
+      {chat.chatInput.trim() ? (
+        <button
+          type="button"
+          onClick={() =>
+            chat.handleSendChatMessage({ text: chat.chatInput })
+          }
+          className="chat-send-btn"
+          title="Send message"
+        >
+          <Send className="chat-input-icon" />
+        </button>
+      ) : recorder.recordingVoiceNoteTarget === 'chat' ? (
+        <button
+          type="button"
+          onClick={recorder.stopVoiceNoteRecording}
+          className="chat-stop-recording-btn"
+          title="Stop and Send Voice Note"
+        >
+          <Square className="chat-stop-icon" />
+          <span>{recorder.recordingSeconds}s</span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => recorder.startVoiceNoteRecording('chat')}
+          className="chat-voice-note-btn"
+          title="Record Voice Note"
+        >
+          <Mic className="chat-input-icon" />
+        </button>
+      )}
+    </div>
+  );
+}

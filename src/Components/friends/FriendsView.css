@@ -1,0 +1,299 @@
+
+/* Main container */
+.friends-view {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Section containers */
+.friends-section {
+  width: 100%;
+  padding: 20px;
+  border: 1px solid;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.friends-view.light-mode .friends-section {
+  background: #ffffff;
+  border-color: #e5e7eb;
+  color: #202124;
+}
+
+.friends-view.dark-mode .friends-section {
+  background: #1b1b1f;
+  border-color: #34343b;
+  color: #f5f5f5;
+}
+
+/* Section heading */
+.friends-section-title {
+  font-size: 16px;
+  font-weight: 750;
+  margin: 0;
+}
+
+/* Friends grid */
+.friends-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Friend request and discover cards */
+.friend-request-card,
+.discover-person-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.discover-person-card {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.friends-view.light-mode .friend-request-card,
+.friends-view.light-mode .discover-person-card {
+  background: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+.friends-view.dark-mode .friend-request-card,
+.friends-view.dark-mode .discover-person-card {
+  background: #25252b;
+  border-color: #393941;
+}
+
+/* User information */
+.friend-request-info,
+.discover-person-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.discover-person-info {
+  width: 100%;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.discover-person-info:focus-visible {
+  outline: 2px solid #7134eb;
+  outline-offset: 4px;
+}
+
+.friend-request-avatar,
+.discover-person-avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.discover-person-avatar {
+  width: 50px;
+  height: 50px;
+}
+
+.friend-user-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.friend-user-name {
+  font-size: 13px;
+  font-weight: 750;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.discover-person-name {
+  font-size: 14px;
+  font-weight: 750;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.discover-person-info:hover .discover-person-name {
+  text-decoration: underline;
+}
+
+.friend-user-meta {
+  font-size: 11px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.friends-view.light-mode .friend-user-meta,
+.friends-view.light-mode .friends-empty-text {
+  color: #737782;
+}
+
+.friends-view.dark-mode .friend-user-meta,
+.friends-view.dark-mode .friends-empty-text {
+  color: #a5a5b0;
+}
+
+/* Action buttons */
+.discover-person-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.friend-action-btn {
+  min-width: 0;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.friend-action-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.discover-person-actions .friend-action-btn {
+  flex: 1;
+}
+
+.friend-primary-btn {
+  background: #7134eb;
+  color: #ffffff;
+}
+
+.friend-primary-btn:hover {
+  background: #5d25d0;
+}
+
+.friend-confirm-btn {
+  flex-shrink: 0;
+}
+
+.friend-outline-btn {
+  border: 1px solid #85808f;
+  background: transparent;
+}
+
+.friends-view.light-mode .friend-outline-btn {
+  color: #33313a;
+}
+
+.friends-view.dark-mode .friend-outline-btn {
+  color: #f0edf5;
+}
+
+.friend-outline-btn:hover {
+  background: rgba(113, 52, 235, 0.1);
+}
+
+.friend-disabled-btn {
+  background: #85808f30;
+  color: #99949f;
+  cursor: not-allowed;
+}
+
+/* Empty states */
+.friends-empty-card {
+  padding: 25px 18px;
+  border: 1px solid;
+  border-radius: 17px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.friends-view.light-mode .friends-empty-card {
+  background: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+.friends-view.dark-mode .friends-empty-card {
+  background: #25252b;
+  border-color: #393941;
+}
+
+.friends-empty-title {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.friends-empty-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .friends-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .friends-section {
+    padding: 15px;
+    border-radius: 17px;
+  }
+
+  .friend-request-card,
+  .discover-person-card {
+    padding: 12px;
+  }
+
+  .discover-person-actions {
+    gap: 7px;
+  }
+
+  .friend-action-btn {
+    padding: 9px 7px;
+    font-size: 11px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .friend-request-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .friend-confirm-btn {
+    width: 100%;
+  }
+
+  .discover-person-actions {
+    flex-direction: column;
+  }
+
+  .discover-person-actions .friend-action-btn {
+    width: 100%;
+  }
+}

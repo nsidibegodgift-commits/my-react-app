@@ -1,0 +1,302 @@
+
+/* =================================
+   LIDA SIGNUP FORM
+================================= */
+
+.signup-form {
+  padding: 0px 20px 0px 20px ;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-family: Arial, sans-serif;
+}
+
+/* DARK AND LIGHT THEMES */
+
+.signup-form.dark-mode {
+  color: #ffffff;
+}
+
+.signup-form.light-mode {
+  color: #25212e;
+}
+
+/* SECTIONS */
+
+.signup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.head {
+  display: block !important;
+  color: #7134eb !important;
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  
+  padding-top: 10px;
+  visibility: visible;
+  opacity: 1;
+}
+
+.signup-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  /* padding-left: 1px; */
+  /* border-left: 4px solid #7134eb; */
+  padding-top: 20px;
+}
+
+/* GRID LAYOUT */
+
+.signup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.signup-name-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.signup-full-width {
+  grid-column: 1 / -1;
+}
+
+/* INPUT FIELDS */
+
+.signup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.signup-field label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.signup-field input,
+.signup-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #dedbe6;
+  border-radius: 11px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s ease;
+  box-sizing: border-box;
+}
+
+/* DARK INPUTS */
+
+.dark-mode .signup-field input,
+.dark-mode .signup-field select {
+  background: #25232c;
+  border-color: #403b4a;
+  color: #ffffff;
+}
+
+.dark-mode .signup-field input::placeholder {
+  color: #9993a6;
+}
+
+/* LIGHT INPUTS */
+
+.light-mode .signup-field input,
+.light-mode .signup-field select {
+  background: #ffffff;
+  border-color: #e2dfeb;
+  color: #25212e;
+}
+
+.light-mode .signup-field input::placeholder {
+  color: #a29daf;
+}
+
+/* INPUT FOCUS */
+
+.signup-field input:focus,
+.signup-field select:focus {
+  border-color: #7134eb;
+  box-shadow: 0 0 0 3px rgba(113, 52, 235, 0.13);
+}
+
+.signup-field small {
+  font-size: 11px;
+  color: #9993a6;
+  line-height: 1.5;
+}
+
+/* MAIN BUTTON */
+
+.signup-submit-btn {
+  width: 100%;
+  min-height: 49px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7134eb, #925cf5);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 5px 15px rgba(113, 52, 235, 0.2);
+}
+
+.signup-submit-btn:hover {
+  background: linear-gradient(135deg, #6028d5, #7134eb);
+  transform: translateY(-2px);
+}
+
+.signup-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* DIVIDER */
+
+.signup-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.signup-divider span {
+  flex: 1;
+  height: 1px;
+  background: #dedbe6;
+}
+
+.dark-mode .signup-divider span {
+  background: #403b4a;
+}
+
+.signup-divider p {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9993a6;
+  white-space: nowrap;
+}
+
+/* SOCIAL BUTTONS */
+
+.signup-social-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.signup-social-btn {
+  min-height: 46px;
+  border: 1px solid #dedbe6;
+  border-radius: 11px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.dark-mode .signup-social-btn {
+  border-color: #403b4a;
+}
+
+.signup-social-btn:hover {
+  border-color: #7134eb;
+  background: rgba(113, 52, 235, 0.08);
+}
+
+.signup-social-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* LOGIN LINK */
+
+.signup-login-link {
+  text-align: center;
+  padding-top: 17px;
+  border-top: 1px solid #dedbe6;
+}
+
+.dark-mode .signup-login-link {
+  border-color: #403b4a;
+}
+
+.signup-login-link p {
+  font-size: 13px;
+  color: #9993a6;
+  margin-bottom: 6px;
+}
+
+.signup-login-link button {
+  border: none;
+  background: transparent;
+  color: #8b5cf6;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signup-login-link button:hover {
+  text-decoration: underline;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+  .signup-form {
+    gap: 19px;
+  }
+
+  .signup-grid {
+    gap: 12px;
+  }
+}
+
+/* MOBILE PHONES */
+
+@media (max-width: 480px) {
+  .signup-form {
+    gap: 17px;
+  }
+
+  .signup-grid,
+  .signup-name-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .signup-full-width {
+    grid-column: auto;
+  }
+
+  .signup-section-title {
+    font-size: 13px;
+  }
+
+  .signup-field input,
+  .signup-field select {
+    min-height: 48px;
+    font-size: 14px;
+  }
+
+  .signup-social-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .signup-submit-btn {
+    min-height: 50px;
+  }
+}

@@ -1,0 +1,85 @@
+
+/* =================================
+   TOAST NOTIFICATION
+================================= */
+
+.toast-notification {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 11px 16px;
+
+  background: #7134eb;
+  color: #ffffff;
+
+  border-radius: 50px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+
+  animation: toast-appear 0.25s ease-out;
+}
+
+/* Toast icon */
+
+.toast-icon {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  color: #e9d5ff;
+}
+
+/* Toast message */
+
+.toast-message {
+  display: block;
+}
+
+/* =================================
+   ANIMATION
+================================= */
+
+@keyframes toast-appear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 1023px) {
+  .toast-notification {
+    bottom: 85px;
+  }
+}
+
+@media (max-width: 480px) {
+  .toast-notification {
+    max-width: calc(100% - 24px);
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+}

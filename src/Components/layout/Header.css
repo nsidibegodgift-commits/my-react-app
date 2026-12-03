@@ -1,0 +1,447 @@
+
+/* ==================================
+   LIDA HEADER
+================================== */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  width: 100%;
+  height: 68px;
+
+  border-bottom: 1px solid;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  transition: background 0.25s ease;
+}
+
+.app-header.dark-mode {
+  background: rgba(38, 38, 39, 0.96);
+  border-color: rgba(107, 107, 120, 0.45);
+  color: #ffffff;
+}
+
+.app-header.light-mode {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: #e8e8f0;
+  color: #292433;
+}
+
+/* MAIN CONTAINER */
+
+.header-container {
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+
+  margin: 0 auto;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* LOGO */
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.header-logo-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.header-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-brand-name {
+  color: #7134eb;
+
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.header-tagline {
+  margin-top: 4px;
+
+  color: #9992a8;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* SEARCH */
+
+.header-search {
+  position: relative;
+
+  flex: 1;
+  max-width: 430px;
+}
+
+.header-search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+
+  width: 17px;
+  height: 17px;
+
+  transform: translateY(-50%);
+  color: #9992a8;
+
+  pointer-events: none;
+}
+
+.header-search-input {
+  width: 100%;
+  height: 40px;
+
+  padding: 0 16px 0 42px;
+
+  border: 1px solid;
+  border-radius: 30px;
+
+  outline: none;
+
+  font-size: 13px;
+
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dark-mode .header-search-input {
+  background: #1e1e20;
+  border-color: #44434c;
+  color: #ffffff;
+}
+
+.light-mode .header-search-input {
+  background: #f7f6fa;
+  border-color: #e5e1ed;
+  color: #292433;
+}
+
+.header-search-input:focus {
+  border-color: #7134eb;
+  box-shadow: 0 0 0 3px rgba(113, 52, 235, 0.12);
+}
+
+.header-search-input::placeholder {
+  color: #9992a8;
+}
+
+/* ACTIONS */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+
+  flex-shrink: 0;
+}
+
+.header-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* THEME BUTTON */
+
+.header-theme-btn {
+  gap: 7px;
+
+  padding: 8px 12px;
+
+  border: 1px solid;
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dark-mode .header-theme-btn {
+  background: #1e1e20;
+  border-color: #44434c;
+  color: #d0c2ff;
+}
+
+.light-mode .header-theme-btn {
+  background: #f3efff;
+  border-color: #e4dbff;
+  color: #7134eb;
+}
+
+.header-theme-btn:hover {
+  transform: translateY(-2px);
+}
+
+.theme-sun-icon,
+.theme-moon-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* SUPABASE BUTTON */
+
+.header-supabase-btn {
+  gap: 7px;
+
+  padding: 8px 12px;
+
+  border: 1px solid;
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.supabase-connected {
+  background: rgba(113, 52, 235, 0.15);
+  border-color: rgba(113, 52, 235, 0.4);
+  color: #a98aff;
+}
+
+.supabase-disconnected {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: #e9a52c;
+}
+
+.header-supabase-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* FRIENDS BUTTON */
+
+.header-friends-btn {
+  position: relative;
+
+  width: 38px;
+  height: 38px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: inherit;
+}
+
+.header-friends-btn:hover,
+.header-profile-btn:hover {
+  background: rgba(128, 128, 128, 0.13);
+}
+
+.header-request-count {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+
+  min-width: 18px;
+  height: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 5px;
+
+  border-radius: 20px;
+
+  background: #7134eb;
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* PROFILE BUTTON */
+
+.header-profile-btn {
+  gap: 9px;
+
+  padding: 4px 10px 4px 4px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: transparent;
+  color: inherit;
+
+  text-align: left;
+}
+
+.header-user-avatar {
+  width: 34px;
+  height: 34px;
+
+  border: 2px solid #7134eb;
+  border-radius: 50%;
+
+  object-fit: cover;
+  background: #eee8ff;
+}
+
+.header-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.header-user-name {
+  max-width: 130px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.header-user-username {
+  color: #9992a8;
+  font-size: 10px;
+}
+
+/* ==================================
+   RESPONSIVE DESIGN
+================================== */
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+  .header-container {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .header-search {
+    max-width: 300px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .app-header {
+    height: 62px;
+  }
+
+  .header-container {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .header-logo-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .header-brand-name {
+    font-size: 22px;
+  }
+
+  .header-search {
+    display: none;
+  }
+
+  .header-tagline {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-button-label {
+    display: none;
+  }
+
+  .header-theme-btn,
+  .header-supabase-btn {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+  }
+
+  .header-friends-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .header-user-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header-profile-btn {
+    padding: 2px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+  .header-container {
+    padding: 0 8px;
+  }
+
+  .header-logo {
+    gap: 6px;
+  }
+
+  .header-logo-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .header-brand-name {
+    font-size: 19px;
+  }
+
+  .header-actions {
+    gap: 3px;
+  }
+
+  .header-theme-btn,
+  .header-supabase-btn,
+  .header-friends-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header-user-avatar {
+    width: 29px;
+    height: 29px;
+  }
+}

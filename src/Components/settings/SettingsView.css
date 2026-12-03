@@ -1,0 +1,426 @@
+
+/* =========================================
+   SETTINGS VIEW
+========================================= */
+
+.settings-view {
+  width: 100%;
+  min-width: 0;
+
+  padding: clamp(18px, 3vw, 28px);
+
+  border: 1px solid;
+  border-radius: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+
+  box-sizing: border-box;
+}
+
+.settings-view *,
+.settings-view *::before,
+.settings-view *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   THEMES
+========================================= */
+
+.settings-view.dark-mode {
+  background: #1e1e20;
+  border-color: rgba(255, 255, 255, 0.09);
+  color: #f4f4f5;
+}
+
+.settings-view.light-mode {
+  background: #ffffff;
+  border-color: #e5e7eb;
+  color: #111827;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.settings-header {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.settings-title {
+  margin: 0;
+  font-size: clamp(19px, 2.5vw, 24px);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.settings-description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dark-mode .settings-description {
+  color: #a1a1aa;
+}
+
+.light-mode .settings-description {
+  color: #6b7280;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
+
+.settings-section,
+.settings-text-section,
+.settings-actions-section {
+  width: 100%;
+  min-width: 0;
+
+  padding: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  border: 1px solid;
+  border-radius: 17px;
+}
+
+.dark-mode .settings-section,
+.dark-mode .settings-text-section,
+.dark-mode .settings-actions-section {
+  background: #252529;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.light-mode .settings-section,
+.light-mode .settings-text-section,
+.light-mode .settings-actions-section {
+  background: #fafafa;
+  border-color: #e5e7eb;
+}
+
+.settings-section-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settings-section-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.settings-section-description {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dark-mode .settings-section-description {
+  color: #a1a1aa;
+}
+
+.light-mode .settings-section-description {
+  color: #6b7280;
+}
+
+/* =========================================
+   TWO-FACTOR AUTHENTICATION
+========================================= */
+
+.settings-2fa-btn {
+  flex-shrink: 0;
+  min-height: 39px;
+
+  padding: 0 17px;
+
+  border: 1px solid #52525b;
+  border-radius: 11px;
+
+  background: transparent;
+  color: inherit;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.settings-2fa-btn:hover {
+  border-color: #7134eb;
+  background: rgba(113, 52, 235, 0.1);
+}
+
+.settings-2fa-btn.enabled {
+  border-color: #7134eb;
+  background: #7134eb;
+  color: #ffffff;
+}
+
+.settings-2fa-btn.enabled:hover {
+  background: #6028d4;
+}
+
+/* =========================================
+   TEXT SIZE OPTIONS
+========================================= */
+
+.settings-text-options {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.settings-text-btn {
+  min-height: 39px;
+  padding: 0 15px;
+
+  border: 1px solid;
+  border-radius: 11px;
+
+  background: transparent;
+  color: inherit;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.dark-mode .settings-text-btn {
+  border-color: #52525b;
+}
+
+.light-mode .settings-text-btn {
+  border-color: #d1d5db;
+}
+
+.settings-text-btn:hover {
+  border-color: #7134eb;
+  background: rgba(113, 52, 235, 0.1);
+}
+
+.settings-text-btn.active {
+  border-color: #7134eb;
+  background: #7134eb;
+  color: #ffffff;
+}
+
+/* =========================================
+   ACCOUNT ACTIONS
+========================================= */
+
+.settings-actions-section {
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.settings-action-buttons {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.settings-export-btn,
+.settings-delete-btn {
+  min-height: 43px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 0 16px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.settings-export-btn {
+  background: rgba(113, 52, 235, 0.15);
+  color: #a78bfa;
+}
+
+.settings-export-btn:hover {
+  background: rgba(113, 52, 235, 0.25);
+}
+
+.settings-delete-btn {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef7373;
+}
+
+.settings-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.22);
+}
+
+.settings-export-btn:active,
+.settings-delete-btn:active {
+  transform: scale(0.97);
+}
+
+.settings-action-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.settings-view button:focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .settings-view {
+    padding: 20px;
+  }
+
+  .settings-section,
+  .settings-text-section {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .settings-text-options {
+    justify-content: flex-start;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+  .settings-view {
+    padding: 17px 13px;
+    border-radius: 19px;
+    gap: 20px;
+  }
+
+  .settings-content {
+    gap: 14px;
+  }
+
+  .settings-section,
+  .settings-text-section,
+  .settings-actions-section {
+    padding: 15px;
+    border-radius: 14px;
+  }
+
+  .settings-title {
+    font-size: 19px;
+  }
+
+  .settings-section-title {
+    font-size: 13px;
+  }
+
+  .settings-section-description {
+    font-size: 11px;
+  }
+
+  .settings-text-options {
+    width: 100%;
+  }
+
+  .settings-text-btn {
+    flex: 1;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .settings-action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .settings-export-btn,
+  .settings-delete-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .settings-view {
+    padding: 14px 10px;
+  }
+
+  .settings-section,
+  .settings-text-section,
+  .settings-actions-section {
+    padding: 12px;
+  }
+
+  .settings-2fa-btn {
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .settings-text-btn {
+    padding: 0 7px;
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-view *,
+  .settings-view *::before,
+  .settings-view *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

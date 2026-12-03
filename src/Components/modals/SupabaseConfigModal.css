@@ -1,0 +1,465 @@
+
+/* =========================================
+   SUPABASE MODAL OVERLAY
+========================================= */
+
+.supabase-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(5px);
+
+  overflow-y: auto;
+}
+
+/* =========================================
+   MAIN MODAL
+========================================= */
+
+.supabase-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  max-height: 90dvh;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  padding: 26px;
+
+  border: 1px solid;
+  border-radius: 22px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+
+  animation: supabaseModalEnter 0.25s ease;
+}
+
+.supabase-modal.dark-mode {
+  background: #1e1e20;
+  border-color: #3f3f46;
+  color: #f4f4f5;
+}
+
+.supabase-modal.light-mode {
+  background: #ffffff;
+  border-color: #e4e4e7;
+  color: #11181c;
+}
+
+@keyframes supabaseModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.supabase-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.supabase-modal-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.supabase-modal-shield-icon {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  color: #7134eb;
+}
+
+.supabase-modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.supabase-modal-close {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: inherit;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.supabase-modal-close svg {
+  width: 19px;
+  height: 19px;
+}
+
+.dark-mode .supabase-modal-close:hover {
+  background: #36363b;
+}
+
+.light-mode .supabase-modal-close:hover {
+  background: #f1f1f3;
+}
+
+/* =========================================
+   CONFIGURATION FIELDS
+========================================= */
+
+.supabase-config-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.supabase-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.supabase-field label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.supabase-input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+
+  padding: 0 13px;
+
+  border: 1px solid;
+  border-radius: 11px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.dark-mode .supabase-input {
+  background: #18181a;
+  border-color: #45454b;
+  color: #ffffff;
+}
+
+.light-mode .supabase-input {
+  background: #f9fafb;
+  border-color: #e4e4e7;
+  color: #111827;
+}
+
+.supabase-input:focus {
+  border-color: #7134eb;
+  box-shadow: 0 0 0 3px rgba(113, 52, 235, 0.15);
+}
+
+.supabase-input::placeholder {
+  color: #92929b;
+}
+
+/* =========================================
+   SQL SCHEMA SECTION
+========================================= */
+
+.supabase-schema-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.supabase-schema-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.supabase-schema-title {
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.supabase-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 34px;
+  padding: 7px 11px;
+
+  border: 1px solid rgba(113, 52, 235, 0.2);
+  border-radius: 9px;
+
+  background: rgba(113, 52, 235, 0.15);
+  color: #a78bfa;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.supabase-copy-btn:hover {
+  background: rgba(113, 52, 235, 0.25);
+}
+
+.supabase-copy-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.supabase-schema-code {
+  width: 100%;
+  max-height: 220px;
+  min-height: 100px;
+
+  margin: 0;
+  padding: 15px;
+
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+
+  background: #11181c;
+  color: #d8c9ff;
+
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 11px;
+  line-height: 1.7;
+
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* =========================================
+   FOOTER BUTTONS
+========================================= */
+
+.supabase-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding-top: 5px;
+}
+
+.supabase-cancel-btn,
+.supabase-save-btn {
+  min-height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 19px;
+
+  border-radius: 11px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.supabase-cancel-btn {
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: transparent;
+  color: inherit;
+}
+
+.supabase-cancel-btn:hover {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.supabase-save-btn {
+  border: 1px solid #7134eb;
+  background: #7134eb;
+  color: #ffffff;
+}
+
+.supabase-save-btn:hover {
+  background: #6028d4;
+  transform: translateY(-1px);
+}
+
+.supabase-cancel-btn:active,
+.supabase-save-btn:active {
+  transform: scale(0.97);
+}
+
+/* =========================================
+   FOCUS ACCESSIBILITY
+========================================= */
+
+.supabase-modal button:focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .supabase-modal {
+    max-width: 560px;
+    padding: 22px;
+    gap: 19px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+  .supabase-modal-overlay {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .supabase-modal {
+    max-height: 94vh;
+    max-height: 94dvh;
+
+    padding: 19px 16px;
+    gap: 18px;
+
+    border-radius: 18px;
+  }
+
+  .supabase-modal-title {
+    font-size: 14px;
+  }
+
+  .supabase-modal-shield-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .supabase-schema-header {
+    align-items: flex-start;
+  }
+
+  .supabase-schema-code {
+    max-height: 180px;
+    font-size: 10px;
+  }
+
+  .supabase-modal-footer {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+  }
+
+  .supabase-cancel-btn,
+  .supabase-save-btn {
+    width: 100%;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .supabase-modal-overlay {
+    padding: 8px;
+  }
+
+  .supabase-modal {
+    padding: 16px 12px;
+    border-radius: 15px;
+  }
+
+  .supabase-modal-title {
+    font-size: 13px;
+  }
+
+  .supabase-schema-title {
+    font-size: 11px;
+  }
+
+  .supabase-copy-btn {
+    font-size: 10px;
+  }
+
+  .supabase-modal-footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .supabase-modal,
+  .supabase-modal button,
+  .supabase-modal input {
+    animation: none;
+    transition: none;
+  }
+}
