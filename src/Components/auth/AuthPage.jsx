@@ -5,7 +5,7 @@ import './AuthPage.css';
 
 import LidaLogoIcon from '../common/LidaLogoIcon.jsx';
 import LoginForm from './LoginForm.jsx';
-import SignupForm from './SignupForm.jsx';
+import SignupForm from "./SignUpForm.jsx";
 
 import {
   ForgotPasswordForm,
