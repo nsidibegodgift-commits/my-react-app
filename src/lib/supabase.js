@@ -1,5 +1,5 @@
 
-import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
 let supabaseInstance = null;
 let currentUrl = null;
