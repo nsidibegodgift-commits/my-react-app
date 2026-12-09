@@ -28,7 +28,7 @@ export default function LoginForm({ auth, theme, onSocial }) {
     >
 
       {/* FULL NAME */}
-
+{/* 
       <div className="login-field">
 
         <label>Full Name</label>
@@ -41,7 +41,7 @@ export default function LoginForm({ auth, theme, onSocial }) {
           onChange={update('name')}
         />
 
-      </div>
+      </div> */}
 
 
       {/* EMAIL OR PHONE */}
