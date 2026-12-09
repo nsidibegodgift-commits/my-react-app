@@ -1,11 +1,11 @@
 
-import { Sun, Moon, Database } from 'lucide-react';
+import { Sun, Moon } from 'lucide-react';
 
 import './AuthPage.css';
 
 import LidaLogoIcon from '../common/LidaLogoIcon.jsx';
 import LoginForm from './LoginForm.jsx';
-import SignupForm from "./SignUpForm.jsx";
+import SignupForm from './SignUpForm.jsx';
 
 import {
   ForgotPasswordForm,
@@ -51,34 +51,66 @@ export default function AuthPage({
     authView === 'login' &&
     authSuccessMsg?.toLowerCase().includes('confirm your account');
 
-  const handleSocial = (provider, mode) => {
-    if (supabase) {
-      supabase.auth.signInWithOAuth({ provider });
+  // GOOGLE AND APPLE AUTHENTICATION
+
+  const handleSocial = async (provider, mode) => {
+    const label = provider === 'google' ? 'Google' : 'Apple';
+
+    if (!supabase) {
+      triggerToast(
+        mode === 'login'
+          ? `Connect Supabase to log in with ${label}.`
+          : `Connect Supabase to sign up with ${label}.`,
+        'error'
+      );
+
       return;
     }
 
-    const label = provider === 'google' ? 'Google' : 'Apple';
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: window.location.origin
+        }
+      });
 
-    triggerToast(
-      mode === 'login'
-        ? `Enter your Supabase key in DB Setup to enable ${label} OAuth.`
-        : `Connect Supabase in DB Setup to sign up with ${label}.`
-    );
+      if (error) {
+        console.error(`${label} authentication error:`, error);
+
+        triggerToast(
+          `${label} sign-in failed: ${error.message}`,
+          'error'
+        );
+      }
+
+    } catch (error) {
+      console.error(`${label} authentication error:`, error);
+
+      triggerToast(
+        `Unable to connect to ${label}. Please try again.`,
+        'error'
+      );
+    }
   };
 
   return (
     <div className={`auth-page ${isDark ? 'dark-mode' : 'light-mode'}`}>
+
       <div className="auth-layout">
 
         {/* LEFT BRANDING SIDE */}
 
         <div className="auth-branding">
+
           <div className="auth-logo">
+
             <LidaLogoIcon className="auth-logo-icon" />
 
             <span className="auth-logo-text">
               LIDA
             </span>
+
           </div>
 
           <h1 className="auth-branding-title">
@@ -92,9 +124,10 @@ export default function AuthPage({
             your preferred language.
           </p>
 
-          {/* THEME AND DATABASE BUTTONS */}
+          {/* THEME BUTTON */}
 
           <div className="auth-actions">
+
             <button
               type="button"
               onClick={onToggleTheme}
@@ -108,31 +141,21 @@ export default function AuthPage({
               <span>
                 {isDark ? 'Light Mode' : 'Dark Mode'}
               </span>
+
             </button>
 
-           {/* <button
-              type="button"
-              onClick={onOpenSupabaseModal}
-              className={`auth-action-btn ${supabase ? 'connected' : ''}`}
-            >
-              <Database className="auth-action-icon" />
-
-              <span>
-                {supabase
-                  ? 'Supabase Live Connected'
-                  : 'Connect Supabase Key'
-                }
-              </span>
-            </button>*/}
           </div>
+
         </div>
 
         {/* RIGHT AUTH CARD */}
 
         <div className="auth-card-wrapper">
+
           <div className="auth-card">
 
             <div className="auth-card-heading">
+
               <h2>
                 {TITLES[authView] || 'Welcome to LIDA'}
               </h2>
@@ -140,6 +163,7 @@ export default function AuthPage({
               <p>
                 {SUBTITLES[authView] || ''}
               </p>
+
             </div>
 
             {/* ERROR MESSAGE */}
@@ -162,6 +186,7 @@ export default function AuthPage({
 
             {showResendConfirmation && (
               <div className="resend-confirmation-wrapper">
+
                 <button
                   type="button"
                   onClick={handleResendConfirmation}
@@ -173,42 +198,59 @@ export default function AuthPage({
                     : 'Resend confirmation email'
                   }
                 </button>
+
               </div>
             )}
 
-            {/* AUTH FORMS */}
+            {/* LOGIN FORM */}
 
             {authView === 'login' && (
               <LoginForm
                 auth={auth}
                 theme={theme}
-                onSocial={(p) => handleSocial(p, 'login')}
+                onSocial={(provider) => handleSocial(provider, 'login')}
               />
             )}
+
+            {/* SIGNUP FORM */}
 
             {authView === 'signup' && (
               <SignupForm
                 auth={auth}
                 theme={theme}
-                onSocial={(p) => handleSocial(p, 'signup')}
+                onSocial={(provider) => handleSocial(provider, 'signup')}
               />
             )}
 
+            {/* PASSWORD RECOVERY */}
+
             {authView === 'forgot' && (
-              <ForgotPasswordForm auth={auth} theme={theme} />
+              <ForgotPasswordForm
+                auth={auth}
+                theme={theme}
+              />
             )}
 
             {authView === 'verify_code' && (
-              <VerifyCodeForm auth={auth} theme={theme} />
+              <VerifyCodeForm
+                auth={auth}
+                theme={theme}
+              />
             )}
 
             {authView === 'new_password' && (
-              <NewPasswordForm auth={auth} theme={theme} />
+              <NewPasswordForm
+                auth={auth}
+                theme={theme}
+              />
             )}
 
           </div>
+
         </div>
+
       </div>
+
     </div>
   );
 }

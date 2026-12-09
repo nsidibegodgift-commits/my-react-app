@@ -51,13 +51,36 @@ export function useAuth({ supabase, triggerToast }) {
   // --------------------------------------------------
 
   const createProfileData = (user, metadata = {}) => {
-    const firstName = metadata.first_name || 'LIDA';
+    // Google and Apple may provide names using different fields.
+    const providerName =
+      metadata.full_name ||
+      metadata.name ||
+      '';
+
+    const nameParts = providerName.trim().split(/\s+/);
+
+    const firstName =
+      metadata.first_name ||
+      metadata.given_name ||
+      nameParts[0] ||
+      user.email?.split('@')[0] ||
+      'LIDA Member';
+
     const middleName = metadata.middle_name || '';
-    const surname = metadata.surname || '';
+
+    const surname =
+      metadata.surname ||
+      metadata.last_name ||
+      metadata.family_name ||
+      nameParts.slice(1).join(' ') ||
+      '';
 
     const fullName =
       metadata.full_name ||
-      [firstName, middleName, surname].filter(Boolean).join(' ');
+      metadata.name ||
+      [firstName, middleName, surname]
+        .filter(Boolean)
+        .join(' ');
 
     const email = user.email || '';
     const phone = user.phone || '';
@@ -85,7 +108,9 @@ export function useAuth({ supabase, triggerToast }) {
       preferred_language:
         metadata.preferred_language || DEFAULT_LANGUAGE,
       avatar_url:
-        metadata.avatar_url || buildAvatarUrl(fullName),
+        metadata.avatar_url ||
+        metadata.picture ||
+        buildAvatarUrl(fullName),
       show_location: true,
       two_factor_enabled: false,
       blocked_users: []

@@ -21,33 +21,13 @@ export default function LoginForm({ auth, theme, onSocial }) {
   };
 
   return (
-
     <form
       onSubmit={handleLoginSubmit}
       className={`login-form ${isDark ? 'dark-mode' : 'light-mode'}`}
     >
 
-      {/* FULL NAME */}
-{/* 
-      <div className="login-field">
-
-        <label>Full Name</label>
-
-        <input
-          type="text"
-          required
-          placeholder="Enter your name"
-          value={loginForm.name}
-          onChange={update('name')}
-        />
-
-      </div> */}
-
-
       {/* EMAIL OR PHONE */}
-
       <div className="login-field">
-
         <label>Email address or Phone number</label>
 
         <input
@@ -57,16 +37,11 @@ export default function LoginForm({ auth, theme, onSocial }) {
           value={loginForm.email}
           onChange={update('email')}
         />
-
       </div>
 
-
       {/* PASSWORD */}
-
       <div className="login-field">
-
         <div className="login-password-heading">
-
           <label>Password</label>
 
           <button
@@ -76,7 +51,6 @@ export default function LoginForm({ auth, theme, onSocial }) {
           >
             Forgotten password?
           </button>
-
         </div>
 
         <input
@@ -86,12 +60,9 @@ export default function LoginForm({ auth, theme, onSocial }) {
           value={loginForm.password}
           onChange={update('password')}
         />
-
       </div>
 
-
       {/* LOGIN BUTTON */}
-
       <button
         type="submit"
         disabled={authLoading}
@@ -100,13 +71,12 @@ export default function LoginForm({ auth, theme, onSocial }) {
         {authLoading ? 'Logging in...' : 'Log In'}
       </button>
 
-
       {/* SOCIAL LOGIN */}
-
       <div className="login-social-buttons">
 
         <button
           type="button"
+          disabled={authLoading}
           onClick={() => onSocial('google')}
           className="login-social-btn"
         >
@@ -114,9 +84,9 @@ export default function LoginForm({ auth, theme, onSocial }) {
           Continue with Google
         </button>
 
-
         <button
           type="button"
+          disabled={authLoading}
           onClick={() => onSocial('apple')}
           className="login-social-btn"
         >
@@ -126,21 +96,16 @@ export default function LoginForm({ auth, theme, onSocial }) {
 
       </div>
 
-
       {/* CREATE ACCOUNT */}
-
       <div className="login-create-account">
-
         <button
           type="button"
           onClick={() => switchAuthView('signup')}
         >
           Create new account
         </button>
-
       </div>
 
     </form>
-
   );
 }
