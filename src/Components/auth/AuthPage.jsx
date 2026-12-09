@@ -68,10 +68,13 @@ export default function AuthPage({
     }
 
     try {
+      // Automatically return users to the website they started from.
+      const redirectUrl = window.location.origin;
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: window.location.origin
+          redirectTo: redirectUrl
         }
       });
 

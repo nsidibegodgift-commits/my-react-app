@@ -258,6 +258,7 @@ export function useAuth({ supabase, triggerToast }) {
     setAuthView(view);
   };
 
+
   // --------------------------------------------------
   // LOGOUT
   // --------------------------------------------------
@@ -266,7 +267,9 @@ export function useAuth({ supabase, triggerToast }) {
     setAuthError('');
 
     if (supabase) {
-      const { error } = await supabase.auth.signOut();
+      const { error } = await supabase.auth.signOut({
+        scope: 'global'
+      });
 
       if (error) {
         setAuthError(error.message);
@@ -277,6 +280,7 @@ export function useAuth({ supabase, triggerToast }) {
     setCurrentUser(null);
     setAuthView('login');
   };
+
 
   // --------------------------------------------------
   // SIGN UP
